@@ -1,6 +1,6 @@
 第三方程式授權說明 / Third-party notices
 
-本資料夾的 scan.js 為本站程式。其餘辨識程式與資料來自下列專案：
+本資料夾的 scan.js 和 pdf-open.js 為本站程式。其餘辨識程式與資料來自下列專案：
 
 - tesseract.min.js、worker.min.js：tesseract.js 7.0.0（Apache License 2.0）
   https://github.com/naptha/tesseract.js
@@ -8,6 +8,11 @@
   https://github.com/naptha/tesseract.js-core
 - chi_tra.js：@tesseract.js-data/chi_tra 1.0.0，4.0.0_best_int（Apache License 2.0）
   內容未變更，只改以 base64 包裝成 JavaScript 檔。
+
+- pdf.js、pdf.worker.js：pdfjs-dist 4.10.38 legacy build（Apache License 2.0，全文見 LICENSE-pdfjs.txt）
+  https://github.com/mozilla/pdf.js
+  內容未變更，只更改檔名。
+- pdf-open.js 為本站程式，內含 pdfjs-dist 附帶的 Adobe CMap 字碼表（以 base64 包裝，內容未變更）。
 
 修改說明 / Changes:
 worker.min.js was modified: in the initialize step, "t.data" was changed to
