@@ -22,7 +22,7 @@ let W=null;
 const open=cb=>W??=(async()=>{const o={workerPath:base+'worker.min.js',corePath:base+'tesseract-core-simd-lstm.wasm.js',cacheMethod:'none',workerBlobURL:false,gzip:true,logger:m=>cb?.(m)};
  const data=Uint8Array.from(atob(self.SCAN_DATA),c=>c.charCodeAt(0));return Tesseract.createWorker([{code:'chi_tra',data}],1,o)})();
 
-const GRADE=[29500,30300,30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600];
+const GRADE=[11100,12540,13500,15840,16500,17280,17880,19047,20008,21009,22000,23100,24000,25250,26400,27600,28590,29500,30300,30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600];
 // 各欄位：標題特徵字、數字格式、合理範圍
 const F={yo:['舊',/^\d{1,2}\.\d{2}$/,v=>v<50],yn:['新',/^\d{1,2}\.\d{2}$/,v=>v<50],avg:['均平',/^\d{2,3},?\d{3}$/,v=>v>=15000],last:['固定薪',/^\d{2,3},?\d{3}$/,v=>v>=15000],ins:['級距保',/^\d{2},?\d{3}$/,v=>GRADE.includes(v)],age:['齡',/^\d{2}\.\d{2}$/,v=>v>=15&&v<90],end:['後最作',/^20\d\d\/\d\d\/\d\d$/,()=>true],sum:['合計',/^\d{1,2}\.\d{2}$/,v=>v<60]};
 const val=(k,t)=>k==='end'?t.replaceAll('/','-'):t.replaceAll(',','');
