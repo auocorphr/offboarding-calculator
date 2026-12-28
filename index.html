@@ -80,7 +80,7 @@ header .w{display:flex;align-items:baseline;gap:18px;padding-top:8px;padding-bot
 main{grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:14px 28px}#res{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;border-top:1px solid var(--line);padding-top:16px}
 form{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}fieldset{grid-column:1/-1;margin:0 0 4px;position:relative}
 legend,.fh{font-size:17px;margin:0 0 2px;line-height:1.5}.fh{margin-top:8px}#shared .g{grid-template-columns:.85fr .85fr 1.2fr 1.2fr 1.2fr}#avgL small{display:none}.dt{margin-top:2px}form .dt input[type=text]{margin:0;padding:5px 24px 5px 8px}.dt::after{right:6px}.dt input::placeholder{font-size:12px}form .dt input[type=date]{min-height:0;margin:0;padding:0}#shared .n{position:absolute;top:-28px;left:84px;margin:0;line-height:26px;font-size:13px}
-#sh{display:block;position:absolute;top:-30px;right:150px;font-size:13px;line-height:26px}#scan{position:absolute;top:-34px;right:0;min-height:34px;padding:3px 14px;margin:0;font-size:15px}
+#sh{display:block;position:absolute;top:-30px;right:180px;font-size:13px;line-height:26px}#scan{position:absolute;top:-34px;right:0;min-height:34px;padding:3px 14px;margin:0;font-size:15px}
 .g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px}form label{font-size:14px;line-height:1.45}form label small{font-size:13px}form input,form select{min-height:38px;margin-top:2px;padding:5px 9px;font-size:15px}
 form label.full{grid-column:auto}#avgL{grid-column-start:1}form p.all{grid-column:auto;font-size:13px;line-height:1.45;align-self:center}#shared{margin-bottom:9px}
 #person details{padding:6px 0 0}summary{min-height:0}
@@ -106,6 +106,9 @@ main:has(#gb.dn) #out h2{margin-bottom:2px}main:has(#gb.dn) .bar b{font-size:38p
 main:has(#gb.dn) .bar div:first-child{align-items:baseline}main:has(#gb.dn) form input::placeholder{font-size:12px}main:has(#gb.dn) #jump{margin:8px 0;font-size:14px}
 }
 body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background:#e3f3eb}
+#scan{background:#c74a00;border-color:#c74a00;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}#scan svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+@media(max-width:820px){#scan{width:100%;min-height:52px;font-size:18px}}
+#sr #gb{position:sticky;bottom:0;background:#eef3fa;border:0;margin:6px 0 0;padding:8px 0}
 </style></head><body>
 <header><div class="w"><h1>資遣給付試算</h1><p>依台灣勞動法規估算金額、時程和請領條件。只在瀏覽器內計算，不上傳、不儲存。請勿輸入可識別個人身分的資料。</p><div class="hb"><button type="button" id="h1b">使用教學</button><button type="button" id="h2b"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M5 8v9h10V8M10 9.5v5M7.5 12h5"/></svg>加到主畫面</button></div></div></header>
 <main class="w">
@@ -123,7 +126,7 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <option value="r14">勞工因雇主違法而終止（第 14 條）</option></select></label>
 </div></fieldset>
 <fieldset id="person"><legend>年資與工資</legend>
-<button type="button" id="scan">拍照或匯入檔案</button><span id="sh" class="n">可直接貼上截圖，或拖放截圖與 PDF</span>
+<button type="button" id="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.7"/></svg>拍照或匯入檔案</button><span id="sh" class="n">可直接貼上截圖，或拖放截圖與 PDF</span>
 <div id="slot"></div><div class="g">
 <label class="full">年資輸入方式<select id="ym"><option value="y">輸入年數</option><option value="d">以到職日計算</option></select></label>
 <label class="full" id="ynL">新制年資（年）<small>必填</small><input id="yn" type="number" inputmode="decimal" min="0" step="0.01" placeholder="必填，例如 8.5"></label>
@@ -150,7 +153,7 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <label>離職前 3 年內就保年資是否滿 1 年<select id="insy"><option value="1">滿 1 年</option><option value="0">未滿 1 年</option></select></label>
 <label>勞保年資是否滿 15 年<select id="l15"><option value="">未填</option><option value="1">滿 15 年</option><option value="0">未滿 15 年</option></select></label>
 </div><p class="n" style="margin:6px 0 0">未休特休以離職時實際結算的日數為準。最後工作日不在月底時，可試算當月薪資的差額；結果單獨列出，不計入合計。</p></details></fieldset>
-<div id="gb"><button type="submit" id="go">試算</button><p id="gs" role="status"></p></div>
+<div id="gb"><button type="submit" form="f" id="go">試算</button><p id="gs" role="status"></p></div>
 <div class="b" id="cb"><button type="button" id="next">清除個人條件</button><button type="button" id="all">全部清除</button></div>
 </form>
 <div id="out"><h2 id="oh" tabindex="-1">試算結果</h2><p id="wait"></p><p id="an" hidden>未選縣市，結果未考慮所在縣市。金額不受影響。</p><div id="dock"><div id="sp" hidden>
@@ -159,8 +162,7 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <div class="b"><button type="button" class="p" id="cam">開啟相機</button><label class="fb">選擇照片或 PDF<input type="file" id="pic" accept="image/*,application/pdf,.pdf"></label><button type="button" id="sx">關閉</button></div>
 <div id="vw" role="dialog" aria-modal="true" aria-label="拍攝表格" hidden><p id="vh">將表格對齊白框，保持水平</p><div id="vb"><video id="vid" playsinline muted></video><div id="gd"></div></div><div id="vc"><button type="button" id="vx">取消</button><button type="button" id="shot">拍攝</button></div></div>
 <p id="ss" role="status"></p>
-<div id="sr" hidden><h3>核對辨識結果</h3><p class="n">請對照原件逐欄核對並修正。空白欄位代表無法確認，請自行填寫。</p><div id="sf"></div>
-<label class="ck"><input type="checkbox" id="sk">已逐欄核對</label><button type="button" class="p" id="sa" disabled>帶入試算</button></div>
+<div id="sr" hidden><h3>核對辨識結果</h3><p class="n">請對照原件逐欄核對並修正，再按綠色的「已核對，試算」。空白欄位代表無法確認，請自行填寫。</p><div id="sf"></div></div>
 </div>
 </div>
 <div id="sk0" aria-hidden="true"><div class="bar"><div><span>雇主依法應給付</span><b>— 元</b></div><div class="t"></div><div class="k"><span><i></i>資遣費</span><span><i></i>預告期間工資</span><span><i></i>特休未休工資</span></div></div><div class="bar"><div><span>失業給付估算</span><b>— 元</b></div><p>由勞保局按月發給，依每月認定結果而定。</p></div><div class="bar" id="sum0"><div><span>合計估算</span><b>— 元</b></div><p>雇主給付與政府給付合計。</p></div></div><div id="bars"></div><nav id="jump" hidden><a href="#items">項目明細</a><a href="#tl">給付時程</a><a href="#early">提早就業津貼</a><a href="#prep">求職登記準備</a><a href="#aid">其他補助</a><a href="#cov">離職後的保險</a><a href="#cond">請領條件</a><a href="#two">就保和勞保的差別</a></nav><div id="say"></div></div>
@@ -251,7 +253,7 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <dialog id="hd" aria-labelledby="ht"><div id="hh"><h2 id="ht">使用教學</h2><button type="button" id="hx">關閉</button></div><div id="hb2">
 <h3 id="hs" tabindex="-1">試算步驟</h3><ol>
 <li><strong>填離職條件。</strong>通知日和最後工作日會自動帶入同一天。提早通知時，再改通知日，預告日數會自動扣除。所在縣市可不選，只影響顯示的求職登記地點。</li>
-<li><strong>填年資與工資。</strong>可以直接輸入，或按「拍照或匯入檔案」，用照片、截圖或 PDF 帶入數字。辨識後請逐欄核對，再按「帶入試算」。</li>
+<li><strong>填年資與工資。</strong>可以直接輸入，或按「拍照或匯入檔案」，用照片、截圖或 PDF 帶入數字。辨識後請逐欄核對，再按綠色的「已核對，試算」，就會顯示結果。</li>
 <li><strong>選失業給付條件。</strong>包括受扶養眷屬、預計領取期間和求職登記日。先選離職時年齡，領取期間預設為最長期間（6 或 9 個月），也可以自選月數；選較少的月數，是假設提早就業。求職登記日沒有填時，以最後工作日的次日估算，遇週六或週日改以下一個週一估算。</li>
 <li><strong>按綠色的「試算」。</strong>之後只要改了任何條件，舊結果就會移除，請再按一次「重新試算」。</li>
 <li><strong>看結果。</strong>先看雇主給付、失業給付和合計，往下是項目明細、給付時程和請領條件。「預計領」是所選的領取期間，「法定上限」是依法最多可以領的月數：離職退保時年滿 45 歲或領有身心障礙證明者 9 個月，其他人 6 個月。</li>
@@ -382,11 +384,13 @@ const sync=()=>{const d=$('ym').value==='d',O=$('old').value,show=(i,x)=>$(i).hi
 // 條件一有變動就移除舊結果，按「試算」才重新計算
 let shown=false;
 const say2=(t,bad)=>{$('gs').textContent=t;$('gs').classList.toggle('bad',!!bad)},mark=(i,x)=>{const e=$(i).box||$(i);x?e.setAttribute('aria-invalid','true'):e.removeAttribute('aria-invalid')};
-const touch=t=>{const gone=sync();$('res').hidden=$('quick').hidden=$('jump').hidden=true;for(const i of['bars','say','items','tn','tl','et','cov','quick'])$(i).replaceChildren();$('an').hidden=true;$('wait').hidden=$('sk0').hidden=false;$('gb').classList.remove('dn');$('go').textContent=shown?'重新試算':'試算';
+const touch=t=>{const gone=sync();$('res').hidden=$('quick').hidden=$('jump').hidden=true;for(const i of['bars','say','items','tn','tl','et','cov','quick'])$(i).replaceChildren();$('an').hidden=true;$('wait').hidden=$('sk0').hidden=false;$('gb').classList.remove('dn');label();
  $('wait').textContent=shown?'條件已變更，先前的結果已移除。按「重新試算」顯示新結果。':'填好條件後，按「試算」顯示結果。';say2(t||gone||(shown?'條件已變更，尚未重新試算。':'尚未試算。'));idle()};
+// 只有一個試算按鈕：核對辨識結果時改為「已核對，試算」，桌機移到核對欄位下方
+let asked='',busy=false;const review=()=>!$('sp').hidden&&!$('sr').hidden,label=()=>{const v=review(),g=$('gb');$('go').textContent=v?'已核對，試算':g.classList.contains('dn')?'✓ 已試算':shown?'重新試算':'試算';const h=v&&wide.matches?$('sr'):f;if(g.parentNode!==h)h===f?f.insertBefore(g,$('cb')):h.append(g)};
 // 匯入區：桌機開啟時暫時顯示在右側，手機在按鈕下方展開
 const wide=matchMedia('(min-width:1000px)'),idle=()=>{const w=wide.matches,h=w?$('dock'):$('slot');if($('sp').parentNode!==h)h.append($('sp'))};
-wide.addEventListener('change',idle);
+wide.addEventListener('change',()=>{idle();label()});
 // 使用教學
 const help=i=>{const d=$('hd');d.showModal();d.scrollTop=0;if(i==='hm')$(i).scrollIntoView();$(i).focus({preventScroll:true})};
 $('h1b').onclick=()=>help('hs');$('h2b').onclick=()=>help('hm');$('hx').onclick=()=>$('hd').close();$('hd').onclick=e=>{if(e.target===$('hd'))$('hd').close()};
@@ -405,7 +409,7 @@ const go=()=>{touch();const odd=[...f.querySelectorAll('.dt input[type=date]')].
  const miss=NEED.filter(([i])=>{const e=$(i),x=!e.closest('label').hidden&&(e.value===''||(i==='avg'||i==='yo')&&+e.value===0);mark(i,x);return x});
  if(miss.length){say2('尚未試算，請填寫：'+miss.map(x=>x[1]).join('、')+'。',1);$(miss[0][0]).focus();return}
  const r=calc(Object.fromEntries(ids.map(i=>[i,$(i).value])));if(!r||r.err){say2('尚未試算。'+(r?.err||'請檢查填寫的條件。'),1);return}
- draw(r);shown=true;$('kn').hidden=true;$('wait').hidden=$('sk0').hidden=true;$('res').hidden=$('quick').hidden=$('jump').hidden=false;place();if(wide.matches)quit();$('gb').classList.add('dn');$('go').textContent='✓ 已試算';say2('結果已依目前條件計算。');
+ draw(r);shown=true;$('kn').hidden=true;$('wait').hidden=$('sk0').hidden=true;$('res').hidden=$('quick').hidden=$('jump').hidden=false;place();if(wide.matches)quit();$('gb').classList.add('dn');label();say2('結果已依目前條件計算。');
  $('oh').focus({preventScroll:true});if(!wide.matches||$('oh').getBoundingClientRect().top<0)$('out').scrollIntoView()};
 const draw=r=>{const early27=!v2027(r.rd)&&v2027(r.st),dn=v2027(r.rd)?8:15,
   RNs=x=>r.U&&r.k?`<div class="st0"><span>失業給付起算日</span><strong>${fmt(r.st)}</strong></div><p>${r.auto?`假設 ${fmt(r.rd)} 辦理求職登記（${r.wd===6||r.wd===0?`最後工作日的次日為週${r.wd?'六':'日'}，改以下一個週一計`:'最後工作日的次日'}）`:`依 ${fmt(r.rd)} 辦理求職登記估算`}。登記當日為第 1 日，<span class="tm">第 ${dn} 日起算</span>。依據：${dn===15?W20:LAW('N0050021','20','就業保險法第 20 條')}。</p><p>${early27?x?`2027 年起登記者改為第 8 日起算。<a href="#prep">適用說明</a>`:`2027 年起登記者改為第 8 日起算。2026 年登記、2027 年才起算者是否適用，查證時未找到官方說明，請向就業服務機構確認。`:'登記日每延後 1 日，起算日也延後 1 日。'}</p>`:'',RN=RNs(0);$('rn').innerHTML=RN;$('rn').hidden=!RN;place();
@@ -432,7 +436,7 @@ f.addEventListener('input',e=>{if(e.target.id==='area'||e.target.id==='dist'){if
 // 拍照或匯入：影像和檔案只存在記憶體，辨識後清空
 const FL=[['yn','新制年資（年）'],['yo','舊制年資（年），沒有則留空'],['avg','近 6 個月平均工資'],['last','離職前月固定薪資'],['ins','離職前月勞保投保級距'],['age','年齡（歲）'],['end','最後工作日']];
 let tr=null,job=0,ld=null;const free=r=>{for(const k in r)if(r[k]?.crop)wipe(r[k].crop)},st=t=>$('ss').textContent=t,wipe=c=>{c.width=c.height=0},stop=()=>{tr?.getTracks().forEach(t=>t.stop());tr=null;$('vid').srcObject=null;$('vw').hidden=true;document.body.classList.remove('cam')};
-const reset=()=>{$('ss').classList.remove('tm');hold();job++;stop();$('sf').querySelectorAll('canvas').forEach(wipe);$('sf').replaceChildren();$('sr').hidden=true;$('sp').classList.remove('rv');$('sk').checked=false;$('sa').disabled=true;$('pic').value='';st('')};
+const reset=()=>{$('ss').classList.remove('tm');hold();job++;stop();$('sf').querySelectorAll('canvas').forEach(wipe);$('sf').replaceChildren();$('sr').hidden=true;$('sp').classList.remove('rv');$('pic').value='';st('');asked='';busy=false;label()};
 // 尚未帶入前再拍一張：保留前一張已確認的欄位；數字互相矛盾時視為不同文件，只用新的一張
 let had={};const hold=()=>{if($('sr').hidden)return;for(const[k]of FL){const e=$('s_'+k);if(e)had[k]={v:e.value,o:e.dataset.o||'',none:e.dataset.none==='1',paid:e.dataset.paid==='1'}}};
 const quit=()=>{had={};reset();$('sp').hidden=true;if(self.Scan)Scan.close();idle()};
@@ -440,12 +444,12 @@ const load=()=>ld??=(async()=>{for(const u of['ocr/tesseract.min.js','ocr/chi_tr
 const show=r=>{const bad=FL.some(([k])=>r[k]?.ok&&had[k]?.o&&had[k].o!==r[k].v)||r.none&&!!had.yo?.o||r.yo?.ok&&!!had.yo?.none;if(bad)had={};const old={...had},kept=k=>!r[k]?.ok&&old[k]?.v?old[k].v:'',none=!r.yo?.ok&&!old.yo?.v&&(r.none||!!old.yo?.none),paid=none&&!!(r.paid||!r.none&&old.yo?.paid),miss=[],eD=r.end?.ok?r.end.v:kept('end');had={};
   $('sf').replaceChildren(...FL.map(([k,t])=>{const d=document.createElement('div'),q=document.createElement('div'),l=document.createElement('label'),i=document.createElement(k==='ins'?'select':'input');const kp=kept(k);let ok=r[k]?.ok||!!kp;d.className='sf';q.className='q';if(kp)q.textContent='沿用前一張的數字';else if(r[k])q.append(r[k].crop);else if(k==='yo'&&none)q.textContent=paid?'舊制年資已結清，不計入':r.none?'依合計年資判斷，沒有舊制年資':'沿用前一張：沒有舊制年資';else q.textContent='未辨識';q.classList.toggle('n',!!kp||!r[k]);
    l.textContent=t;i.id='s_'+k;if(k==='ins'){i.append(new Option('未選擇',''));fillIns(i,eD||$('end').value)}else{i.type=k==='end'?'date':'number';if(k!=='end'){i.step='any';i.min=0;i.inputMode='decimal'}}i.value=kp||(ok?r[k].v:'');if(k==='ins'&&i.selectedIndex<0){i.selectedIndex=0;ok=false}if(r[k]?.ok&&ok)i.dataset.o=r[k].v;else if(kp&&old[k].o)i.dataset.o=old[k].o;if(k==='yo'&&none){i.dataset.none='1';if(paid)i.dataset.paid='1'}if(!ok&&!(k==='yo'&&none)){l.className='um';miss.push(k==='yn'?'新制年資':k==='yo'?'舊制年資':t.replace(/（.*/,''))}l.append(i);d.append(q,l);if(k==='end')dateBox(i);return d}));
-  const from=[...$('sf').querySelectorAll('.q')].filter(e=>e.textContent.startsWith('沿用')).length,use=from?`這一張辨識 ${7-miss.length-from} 個欄位，另外 ${from} 個沿用前一張，請確認是同一份文件。`:miss.length?`已辨識 ${7-miss.length} 個欄位，`:'7 個欄位都已辨識，';$('ss').classList.toggle('tm',!!from||bad);if(r.sum)wipe(r.sum.crop);$('sr').hidden=false;$('sp').classList.add('rv');if(!wide.matches)$('ss').scrollIntoView({block:'start'});st((bad?'這一張和前一張的數字不同，已清除前一張。':'')+(miss.length>6?'沒有辨識到數字。請改用清楚、水平且表格占滿畫面的影像。':miss.length?`${use}還缺：${miss.join('、')}。可以再拍一次，已辨識的欄位會保留；也可以直接填寫。`:`${use}請逐欄核對。`))};
+  const from=[...$('sf').querySelectorAll('.q')].filter(e=>e.textContent.startsWith('沿用')).length,use=from?`這一張辨識 ${7-miss.length-from} 個欄位，另外 ${from} 個沿用前一張，請確認是同一份文件。`:miss.length?`已辨識 ${7-miss.length} 個欄位，`:'7 個欄位都已辨識，';$('ss').classList.toggle('tm',!!(from||bad));if(r.sum)wipe(r.sum.crop);$('sr').hidden=false;$('sp').classList.add('rv');touch('請逐欄核對，再按「已核對，試算」。');if(!wide.matches)$('ss').scrollIntoView({block:'start'});st((bad?'這一張和前一張的數字不同，已清除前一張。':'')+(miss.length>6?'沒有辨識到數字。請改用清楚、水平且表格占滿畫面的影像。':miss.length?`${use}還缺：${miss.join('、')}。可以再拍一次，已辨識的欄位會保留；也可以直接填寫。`:`${use}請逐欄核對。`))};
 // 逐頁辨識，讀到足夠欄位就停止；每張畫布用完立即清空
-const run=async src=>{const me=++job;$('sr').hidden=true;$('sp').classList.remove('rv');let best=null;try{st('載入辨識程式，第一次使用時約需下載 4 MB。');await load();if(me!==job)return;st('辨識中，請稍候。');
+const run=async src=>{const me=++job;$('sr').hidden=true;busy=true;label();$('sp').classList.remove('rv');let best=null;try{st('載入辨識程式，第一次使用時約需下載 4 MB。');await load();if(me!==job)return;st('辨識中，請稍候。');
   for await(const c of src()){if(me!==job){wipe(c);return}const r=await Scan.read(c);wipe(c);if(me!==job){free(r);return}const n=FL.filter(([k])=>r[k]?.ok).length;if(!best||n>best.n){free(best?.r);best={r,n}}else free(r);if(n>2)break}
   if(me===job)show(best.r);best=null}
- catch(e){if(me===job)st(e?.name==='PasswordException'?'這份 PDF 有密碼保護，無法讀取。請改用截圖。':e?.name==='InvalidPDFException'||e?.name==='InvalidStateError'||e?.name==='EncodingError'?'無法讀取這個檔案。':'這個瀏覽器無法執行辨識，請直接填寫欄位。')}finally{free(best?.r)}};
+ catch(e){if(me===job)st(e?.name==='PasswordException'?'這份 PDF 有密碼保護，無法讀取。請改用截圖。':e?.name==='InvalidPDFException'||e?.name==='InvalidStateError'||e?.name==='EncodingError'?'無法讀取這個檔案。':'這個瀏覽器無法執行辨識，請直接填寫欄位。')}finally{free(best?.r);if(me===job)busy=false}};
 const picture=async function*(p){const b=await createImageBitmap(p),s=Math.min(1,3000/b.width),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();yield c};
 const pages=async function*(p){const M=await import('./ocr/pdf-open.js'),d=await M.openPdf(p);try{for(let n=1;n<=Math.min(d.pages,5);n++)yield await d.page(n)}finally{d.close()}};
 const take=p=>{if($('hd').open)$('hd').close();reset();$('sp').hidden=false;if(p.type==='application/pdf'||/\.pdf$/i.test(p.name))run(()=>pages(p));else if(p.type.startsWith('image/'))run(()=>picture(p));else st('只能辨識圖片或 PDF 檔。')};
@@ -464,10 +468,19 @@ $('vx').onclick=()=>{reset();$('cam').focus()};addEventListener('keydown',e=>{if
 $('cam').onclick=async()=>{reset();const me=job;try{const m=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}}});if(me!==job)return m.getTracks().forEach(t=>t.stop());tr=m;const v=$('vid');v.srcObject=m;$('vw').hidden=false;document.body.classList.add('cam');await v.play();frame();$('shot').focus({preventScroll:true})}catch{st('無法使用相機。可改用「選擇照片」，或直接填寫欄位。')}};
 $('shot').onclick=()=>{frame();if(!box||!tr)return;const c=document.createElement('canvas');c.width=box.w;c.height=box.h;c.getContext('2d').drawImage($('vid'),box.x,box.y,box.w,box.h,0,0,c.width,c.height);stop();$('ss').scrollIntoView({block:'center'});run(()=>[c])};
 $('pic').onchange=()=>{const p=$('pic').files[0];if(p)take(p)};
-$('sk').onchange=()=>$('sa').disabled=!$('sk').checked;for(const n of['input','change'])$('sf').addEventListener(n,()=>{$('sk').checked=false;$('sa').disabled=true;const e=$('s_ins');if(e&&fillIns(e,$('s_end').value||$('end').value))e.parentElement.className='um'});
-$('sa').onclick=()=>{const pd=$('s_yo').dataset.paid==='1';const g=k=>$('s_'+k).value,yo=g('yo'),yn=g('yn'),a=+g('age');$('ym').value='y';$('old').value=+yo>0?(yn!==''&&+yn===0?'all':'open'):pd?'paid':'none';$('yn').value=yn;$('yo').value=+yo>0?yo:'';for(const k of['avg','last'])$(k).value=g(k);const gi=g('ins');if(a)$('age').value=[65,60,55,45,0].find(x=>a>=x);const ge=g('end'),ke=!ge&&$('end').value;if(ge){$('end').value=ge;own=true;if(!ownN||$('note').value>ge){$('note').value=ge;ownN=false}nd()}sync();$('ins').value=gi;if($('ins').selectedIndex<0)$('ins').selectedIndex=0;quit();NEED.forEach(([i])=>mark(i,0));touch('已帶入數字，尚未試算。'+(ke?`最後工作日沿用原本的 ${ke.replaceAll('-','/')}，請確認。`:''));$(a?'go':'age').focus()};
+$('sf').addEventListener('input',()=>{const e=$('s_ins');if(e&&fillIns(e,$('s_end').value||$('end').value))e.parentElement.className='um';say2('請逐欄核對，再按「已核對，試算」。')});$('sf').addEventListener('change',()=>{const e=$('s_ins');if(e&&fillIns(e,$('s_end').value||$('end').value))e.parentElement.className='um'});
+// 核對後帶入並直接試算：必填欄位或日期格式不對就停在該欄；其他沒讀到的欄位提示一次
+const stopAt=(k,t)=>{const e=$('s_'+k);e.parentElement.closest('label').className='um';say2(t,1);e.focus({preventScroll:true});(e.box||e).scrollIntoView({block:'center'})};
+const apply=()=>{const v=k=>$('s_'+k).value,name=l=>l.map(x=>x[1]).join('、');
+ if($('s_end').box.value&&!v('end'))return stopAt('end','尚未試算。日期請用 YYYY/MM/DD 格式，例如 2027/01/31。');
+ const lack=[['yn','新制年資',v('yn')===''&&!(+v('yo')>0)],['avg','近 6 個月平均工資',!(+v('avg')>0)],['age','年齡',!(+v('age')>0)],['end','最後工作日',!v('end')&&!$('end').value]].filter(x=>x[2]);
+ if(lack.length)return stopAt(lack[0][0],`尚未試算，請先填寫：${name(lack)}。`);
+ const soft=[['yo','舊制年資',!v('yo')&&$('s_yo').dataset.none!=='1'],['last','離職前月固定薪資',!v('last')],['ins','投保級距',!v('ins')]].filter(x=>x[2]),key=name(soft);
+ if(key&&asked!==key){asked=key;return stopAt(soft[0][0],`尚未試算，沒有讀到：${key}。請填寫；原件沒有時，再按一次即可試算。`)}
+ const pd=$('s_yo').dataset.paid==='1';const g=k=>$('s_'+k).value,yo=g('yo'),yn=g('yn'),a=+g('age');$('ym').value='y';$('old').value=+yo>0?(yn!==''&&+yn===0?'all':'open'):pd?'paid':'none';$('yn').value=yn;$('yo').value=+yo>0?yo:'';for(const k of['avg','last'])$(k).value=g(k);const gi=g('ins');if(a)$('age').value=[65,60,55,45,0].find(x=>a>=x);const ge=g('end'),ke=!ge&&$('end').value;if(ge){$('end').value=ge;own=true;if(!ownN||$('note').value>ge){$('note').value=ge;ownN=false}nd()}sync();$('ins').value=gi;if($('ins').selectedIndex<0)$('ins').selectedIndex=0;quit();NEED.forEach(([i])=>mark(i,0));go();if(ke&&!$('res').hidden)say2(`結果已計算。最後工作日沿用原本的 ${ke.replaceAll('-','/')}，請確認。`)};
 addEventListener('pagehide',quit);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-f.addEventListener('submit',e=>{e.preventDefault();if(document.activeElement?.closest('#sp'))return;if(!e.submitter||e.submitter.id==='go')go()});
+f.addEventListener('submit',e=>{e.preventDefault();if(e.submitter&&e.submitter.id!=='go')return;if(review())apply();else if(busy)say2('辨識中，完成後請核對數字。');else go()});
+$('sp').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=file])'))e.preventDefault()});
 $('next').onclick=()=>{quit();const y=$('ym').value;clear($('person'));$('ym').value=y;touch();scrollTo(0,0);$(y==='d'?'hire':'yn').focus()};
 $('all').onclick=()=>{quit();clear(f);scrollTo(0,0)};
 addEventListener('pageshow',()=>{quit();clear(f)});
