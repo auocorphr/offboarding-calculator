@@ -23,7 +23,7 @@ label{display:block;font-size:15px;font-weight:600}
 small,.n{font-size:14px;color:var(--mut);font-weight:400}
 input,select{display:block;width:100%;max-width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:inherit;font-size:16px;font-weight:400;color:inherit;background:#fff;border:1px solid #8b9bb0;border-radius:6px}
 input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left;margin:0}
-select{background-color:var(--soft);cursor:pointer}input[aria-invalid=true]{border:2px solid #b36b00;background:#fff8ec}
+select{background-color:var(--soft);cursor:pointer}:is(input,select)[aria-invalid=true]{border:2px solid #b36b00;background:#fff8ec}
 #gb{position:sticky;bottom:0;z-index:1;background:#fff;border-top:1px solid var(--line);margin:0 0 14px;padding:12px 0 max(12px,env(safe-area-inset-bottom))}#go{width:100%;min-height:54px;font-size:20px;background:#0a7a4c;border-color:#0a7a4c;color:#fff}
 #gs{margin:8px 0 0;font-size:15px;font-weight:600}#gs.bad{color:#8a4b00}#gb.dn{position:static}#gb.dn #go{background:#e3f3eb;color:#075c39}input::placeholder{color:#64748b;opacity:1}
 .tm{color:#c1121f;font-weight:600}
@@ -67,10 +67,14 @@ li{margin-bottom:6px}a{color:#0b5a99}
 .dt::after{content:"";position:absolute;right:9px;top:50%;width:16px;height:16px;margin-top:-8px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230a2540' stroke-width='1.5'%3E%3Crect x='1.5' y='2.5' width='13' height='12' rx='1.5'/%3E%3Cpath d='M1.5 6.5h13M5 .8v3M11 .8v3'/%3E%3C/svg%3E") center/contain no-repeat}
 .dt:has(input[type=date]:focus-visible) input[type=text]{outline:3px solid #5fb0ea;outline-offset:1px}
 @media(pointer:coarse){.dt input[type=date]{width:100%}}
+.hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hb button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;font-size:15px;color:#fff;background:transparent;border:1px solid #9fb6cf}.hb svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.kn{grid-column:1/-1;margin:0;padding:6px 10px;font-size:14px;line-height:1.5;color:#c1121f;font-weight:600;background:#fdf0f0;border-left:4px solid #c1121f}
+#hd{width:min(640px,calc(100vw - 24px));max-height:min(86vh,860px);padding:0;border:0;border-radius:10px;color:var(--ink);overflow:auto}#hd::backdrop{background:rgba(10,37,64,.55)}#hh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}#hh h2{margin:0}#hh button{min-height:44px}#hb2{padding:14px 18px 18px}#hb2 h3{margin:0 0 6px;scroll-margin-top:76px}#hb2 :is(ol,ul){margin:0 0 14px;padding-left:1.5em}#hb2 li{margin:0 0 6px}
+@media(min-width:1000px) and (max-width:1170px){#kh{display:none}}
 /* 桌機：條件、試算按鈕和主要金額排在同一個畫面 */
 @media(min-width:1000px){
 .w{max-width:1520px;padding:14px max(20px,2.4vw)}
-header .w{display:flex;align-items:baseline;gap:18px;padding-top:8px;padding-bottom:8px}h1{font-size:22px;margin:0;white-space:nowrap}header p{font-size:14px;line-height:1.4}
+header .w{display:flex;align-items:baseline;gap:18px;padding-top:8px;padding-bottom:8px}h1{font-size:22px;margin:0;white-space:nowrap}header p{font-size:14px;line-height:1.4}.hb{margin:0 0 0 auto;flex:none;flex-wrap:nowrap;align-self:center}.hb button{min-height:30px;padding:2px 12px;font-size:14px;white-space:nowrap}
 main{grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:14px 28px}#res{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;border-top:1px solid var(--line);padding-top:16px}
 form{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}fieldset{grid-column:1/-1;margin:0 0 4px;position:relative}
 legend,.fh{font-size:17px;margin:0 0 2px;line-height:1.5}.fh{margin-top:8px}#shared .g{grid-template-columns:.85fr .85fr 1.2fr 1.2fr 1.2fr}#avgL small{display:none}.dt{margin-top:2px}form .dt input[type=text]{margin:0;padding:5px 24px 5px 8px}.dt::after{right:6px}.dt input::placeholder{font-size:12px}form .dt input[type=date]{min-height:0;margin:0;padding:0}#shared .n{position:absolute;top:-28px;left:84px;margin:0;line-height:26px;font-size:13px}
@@ -101,7 +105,7 @@ main:has(#gb.dn) .bar div:first-child{align-items:baseline}main:has(#gb.dn) form
 }
 body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background:#e3f3eb}
 </style></head><body>
-<header><div class="w"><h1>資遣給付試算</h1><p>依台灣勞動法規估算金額、時程和請領條件。只在瀏覽器內計算，不上傳、不儲存。請勿輸入可識別個人身分的資料。</p></div></header>
+<header><div class="w"><h1>資遣給付試算</h1><p>依台灣勞動法規估算金額、時程和請領條件。只在瀏覽器內計算，不上傳、不儲存。請勿輸入可識別個人身分的資料。</p><div class="hb"><button type="button" id="h1b">使用教學</button><button type="button" id="h2b"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M5 8v9h10V8M10 9.5v5M7.5 12h5"/></svg>加到主畫面</button></div></div></header>
 <main class="w">
 <form id="f" autocomplete="off" novalidate>
 <fieldset id="shared"><legend>離職條件</legend>
@@ -128,13 +132,14 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <label id="avgL">近 6 個月平均工資 <small>必填</small><input id="avg" type="number" inputmode="numeric" min="0" placeholder="必填，輸入金額"></label>
 <label>離職前月固定薪資<input id="last" type="number" inputmode="numeric" min="0" placeholder="同平均工資"></label>
 <label>離職前月勞保投保級距<select id="ins"><option value="">依平均工資推估</option></select></label>
-<label id="ageL">最後工作日的年齡區間<select id="age"><option value="0">未滿 45 歲</option><option value="45">45 至 54 歲</option><option value="55">55 至 59 歲</option><option value="60">60 至 64 歲</option><option value="65">65 歲以上</option></select></label>
+<label id="ageL">離職時年齡 <small>必填</small><select id="age"><option value="">請選擇</option><option value="0">未滿 45 歲</option><option value="1">未滿 45 歲，領有身心障礙證明</option><option value="45">45 至 54 歲</option><option value="55">55 至 59 歲</option><option value="60">60 至 64 歲</option><option value="65">65 歲以上</option></select></label>
 </div>
 <h3 class="fh">失業給付條件</h3><div class="g">
 <label>受扶養眷屬<select id="dep"><option value="0">無</option><option value="1">1 人</option><option value="2">2 人以上</option></select></label>
-<label>預計領取期間<select id="k"><option value="max">最長期間</option><option value="0">0 個月</option><option value="1">1 個月</option><option value="2">2 個月</option><option value="3">3 個月</option><option value="4">4 個月</option><option value="5">5 個月</option><option value="6">6 個月</option><option value="7">7 個月</option><option value="8">8 個月</option></select></label>
+<label>預計領取期間 <small class="tm" id="kh"></small><select id="k" disabled><option value="">請先選年齡</option></select></label>
 <label id="regL">求職登記日 <small class="tm">未填為次日</small><input type="date" id="reg"></label>
 <p class="n all" style="margin:0">受扶養眷屬：由本人扶養、沒有工作收入的父母、配偶、未成年或身心障礙子女。</p>
+<p class="kn" id="kn" role="status" hidden></p>
 </div>
 <details><summary>更多條件</summary><div class="g">
 <label>未休特休（日）<input id="leave" type="number" inputmode="decimal" min="0" step="0.5" placeholder="未確定可先不填"></label>
@@ -241,6 +246,18 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <li>健保費補助：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0050019">失業被保險人及其眷屬全民健康保險保險費補助辦法</a></li>
 <li>健保地區人口每月 826 元（<a href="https://funs.day/posts/nhi-category-6/">計算說明</a>）和國民年金每月 1,329 元，都是 2026 年的一般自付金額。國民年金以月投保金額 21,103 元、費率 10.5%、自付 60% 計算；查證時未找到 2027 年公告。</li></ul></details>
 </div></section>
+<dialog id="hd" aria-labelledby="ht"><div id="hh"><h2 id="ht">使用教學</h2><button type="button" id="hx">關閉</button></div><div id="hb2">
+<h3 id="hs" tabindex="-1">試算步驟</h3><ol>
+<li><strong>填離職條件。</strong>選通知日後，最後工作日會自動帶入同一天，可以再改。所在縣市可不選，只影響顯示的求職登記地點。</li>
+<li><strong>填年資與工資。</strong>可以直接輸入，或按「拍照或匯入檔案」，用照片、截圖或 PDF 帶入數字。辨識後請逐欄核對，再按「帶入試算」。</li>
+<li><strong>選失業給付條件。</strong>包括受扶養眷屬、預計領取期間和求職登記日。先選離職時年齡，領取期間預設為最長期間（6 或 9 個月），也可以自選月數；選較少的月數，是假設提早就業。求職登記日沒有填時，以最後工作日的次日估算，遇週六或週日改以下一個週一估算。</li>
+<li><strong>按綠色的「試算」。</strong>之後只要改了任何條件，舊結果就會移除，請再按一次「重新試算」。</li>
+<li><strong>看結果。</strong>先看雇主給付、失業給付和合計，往下是項目明細、給付時程和請領條件。「預計領」是所選的領取期間，「法定上限」是依法最多可以領的月數：離職退保時年滿 45 歲或領有身心障礙證明者 9 個月，其他人 6 個月。</li>
+<li><strong>清除資料。</strong>「清除個人條件」會保留離職條件，「全部清除」會清空所有欄位。這個網頁不儲存輸入的內容。</li></ol>
+<h3 id="hm" tabindex="-1">加到手機主畫面</h3><p>加入後，主畫面會出現計算機圖示，點一下就能開啟。</p>
+<p><strong>iPhone（Safari）</strong></p><ol><li>用 Safari 開啟這個網頁。</li><li>點分享圖示（方框加向上箭頭）。沒有看到時，先點「⋯」再點「分享」。</li><li>往下找到「加入主畫面」，再點「加入」。</li></ol>
+<p><strong>Android（Chrome）</strong></p><ol><li>用 Chrome 開啟這個網頁。</li><li>點網址列右側的「⋮」。</li><li>點「加到主畫面」或「安裝並建立捷徑」，再依畫面點「建立捷徑」和「新增」。</li></ol>
+<p class="n">按鈕名稱可能因手機系統版本而不同。從通訊軟體點開連結時，請先改用 Safari 或 Chrome 開啟。開啟時仍需要網路。電腦可以按 Ctrl+D（Mac 為 Command+D）加入書籤。</p></div></dialog>
 <a id="quick" href="#out" hidden></a>
 <script src="stations.js"></script>
 <script>
@@ -264,6 +281,8 @@ const LATE='無法立即結清時，最遲在原約定的工資給付日給付�
  MOLW='<a href="https://www.mol.gov.tw/1607/1632/1633/93004/" target="_blank" rel="noopener noreferrer">勞動部說明（2026 年 6 月）</a>',
  MOLP='<a href="https://www.mol.gov.tw/media/yhkooimg/%E6%9C%80%E4%BD%8E%E5%B7%A5%E8%B3%87-%E5%B7%A5%E8%B3%87%E5%B8%B8%E8%A6%8B%E7%96%91%E6%85%AE%E8%AA%AA%E6%98%8E.pdf?mediaDL=true" target="_blank" rel="noopener noreferrer">勞動部破月工資說明</a>';
 const QA='<a href="https://www.mol.gov.tw/media/pvoj102c/%E5%B0%B1%E6%A5%AD%E4%BF%9D%E9%9A%AA%E6%B3%95%E9%83%A8%E5%88%86%E6%A2%9D%E6%96%87%E4%BF%AE%E6%AD%A3%E6%96%B0%E5%88%B6q-a.pdf?mediaDL=true" target="_blank" rel="noopener noreferrer">勞動部修法問答</a>';
+// 年齡選項的值是區間下限；1 代表未滿 45 歲且領有身心障礙證明。領取月數上限的原因：就業保險法第 16 條第 1 項
+const CAP=mon=>mon===9?'離職退保時年滿 45 歲或領有身心障礙證明者適用，其他人為 6 個月':'離職退保時未滿 45 歲；年滿 45 歲或領有身心障礙證明者為 9 個月';
 const TWO='勞保年資不影響失業給付，見<a href="#two">兩種保險的差別</a>。';
 function calc(v){
  const end=P(v.end),note=P(v.note),avg=+v.avg,D=v.ym==='d',O=v.old,hire=P(v.hire),sw=P(v.sw);
@@ -304,12 +323,12 @@ function calc(v){
   const how=!off?'當月全月在職，以整月薪資計':pm==='act'?`月薪 ${money(last)} ÷ 當月 ${dm} 日 × 在職 ${d} 日`:pm==='d30'?`月薪 ${money(last)} － 月薪 ÷ 30 × 未在職 ${off} 日`:`月薪 ${money(last)} ÷ 30 × 在職 ${Math.min(d,30)} 日`;
   put('當月薪資結算（未計入合計）',null,'pay',`${how}，當月應給薪資為 ${money(due)}。${full?(back?`已按整月發放 ${money(last)}，溢領 ${money(back)}。`:'已按整月發放，沒有溢領。'):'當月薪資尚未發放。'}${L?`特休未休工資 ${money(L)} 已列在雇主給付，請勿重複加總。`:'沒有填寫未休的特休日數。'}相抵後${net<0?'應返還':'應給付'} ${money(Math.abs(net))}。${sal.est?'未填月固定薪資，以平均工資代替。':''}未扣除勞健保自付額和所得稅。${back?'工資應全額直接給付勞工，溢領金額和扣回方式須由勞雇雙方確認。':''}`,
    full?'':'應在契約終止時結清，'+LATE,(back?LAW('N0030001','22','勞動基準法第 22 條第 2 項')+'、':'')+LAW('N0030002','9','施行細則第 9 條')+'、'+MOLP+(full?'':'、'+MOLW))}
- const tb=v.end<'2027-07-01'?G115:G116,ins=+v.ins||tb.find(x=>x>=avg)||45800,dep=Math.min(2,+v.dep),cap=v.end<'2027-01-01'?45800:50600,ui=Math.min(ins,cap),over65=age>=65&&v.end<'2027-01-01',um=ui*(.6+dep*.1),mon=age>=45?9:6,U=v.insy==='1'&&!over65?um*mon:0;
+ const tb=v.end<'2027-07-01'?G115:G116,ins=+v.ins||tb.find(x=>x>=avg)||45800,dep=Math.min(2,+v.dep),cap=v.end<'2027-01-01'?45800:50600,ui=Math.min(ins,cap),over65=age>=65&&v.end<'2027-01-01',um=ui*(.6+dep*.1),mon=age>=45||age===1?9:6,U=v.insy==='1'&&!over65?um*mon:0;
  const k=U?(v.k==='max'||v.k===''?mon:Math.min(+v.k,mon)):0,n1=add(end,1),wd=n1.getUTCDay(),rd=P(v.reg)||add(n1,wd===6?2:wd===0?1:0);
  if(rd<end)return{err:'求職登記日不能早於最後工作日。'};if(rd>addM(end,24))return{err:'求職登記日已超過離職後 2 年的申請期限。'};
  const wait=v2027(rd)?7:14,st=add(rd,wait),fin=add(st,30*k-1),job=add(fin,1),got=um*k,rate=v2027(job)?.6:.5,bonus=k>0&&k<mon?um*(mon-k)*rate:0,
   early=U?Array.from({length:mon},(_,i)=>{const n=i+1,q=v2027(add(st,30*n))?.6:.5,b=um*(mon-n)*q;return{n,got:um*n,q,b,all:um*n+b}}):[];
- if(U)put('失業給付（中央補助，勞保局發給）',null,'do',`平均月投保薪資 ${money(ui)} 的 60%${dep?`，加上 ${dep} 名眷屬加給 ${dep*10}%（每月 ${money(ui*dep*.1)}）`:''}，每月約 ${money(um)}，最長 ${mon} 個月，最高共 ${money(U)}。實際期間依每月認定結果而定。須持離職證明親自到就業服務機構辦理求職登記，之後每月辦理失業再認定。${TWO}${ins>cap?`填寫的投保級距超過上限，以 ${money(cap)} 計算${cap>45800?'（2027 年分級表草案，尚未正式發布）':''}。`:cap>45800&&ins>45800?'高於 45,800 元的級距依 2027 年分級表草案，尚未正式發布。':''}${age>=65?'65 歲以上者，須未領取勞保老年給付或公教人員保險養老給付，且離職前 3 年內就業保險年資合計滿 1 年。':''}`,`須在 ${fmt(addM(end,24))} 前申請（離職退保後 2 年內）。`,LAW('N0050021','25','就業保險法第 25 條'));
+ if(U)put('失業給付（中央補助，勞保局發給）',null,'do',`平均月投保薪資 ${money(ui)} 的 60%${dep?`，加上 ${dep} 名眷屬加給 ${dep*10}%（每月 ${money(ui*dep*.1)}）`:''}，每月約 ${money(um)}，法定上限 ${mon} 個月（${CAP(mon)}），領滿共 ${money(U)}。實際期間依每月認定結果而定。須持離職證明親自到就業服務機構辦理求職登記，之後每月辦理失業再認定。${TWO}${ins>cap?`填寫的投保級距超過上限，以 ${money(cap)} 計算${cap>45800?'（2027 年分級表草案，尚未正式發布）':''}。`:cap>45800&&ins>45800?'高於 45,800 元的級距依 2027 年分級表草案，尚未正式發布。':''}${age>=65?'65 歲以上者，須未領取勞保老年給付或公教人員保險養老給付，且離職前 3 年內就業保險年資合計滿 1 年。':''}`,`須在 ${fmt(addM(end,24))} 前申請（離職退保後 2 年內）。`,LAW('N0050021','16','就業保險法第 16 條')+'、'+LAW('N0050021','25','第 25 條'));
  else put('失業給付（中央補助，勞保局發給）',null,'no',over65?'2026 年 12 月 31 日以前，就業保險的投保年齡上限為 65 歲，因此不列入。2027 年 1 月 1 日起取消上限。':'離職前 3 年內就業保險年資未滿 1 年。'+TWO,'',over65?QA:LAW('N0050021','11','就業保險法第 11 條'));
  if(bonus)put('提早就業獎助津貼（中央補助，勞保局發給）',null,'do',`估算為 ${money(bonus)}，為尚未請領的 ${mon-k} 個月失業給付的 ${rate*100}%。須在領取期間屆滿前受僱，並參加就業保險滿 3 個月。`,'須在符合請領條件之日起 2 年內申請。',LAW('N0050021','18','就業保險法第 18 條')+'、'+LAW('N0050021','24','第 24 條'));
  else if(U)put('提早就業獎助津貼（中央補助，勞保局發給）',null,'do',k===mon?'本次以領滿失業給付試算，沒有計入這筆津貼。在領取期間屆滿前受僱，並參加就業保險滿 3 個月時可申請。':'本次以不領失業給付試算，沒有計入這筆津貼。','',LAW('N0050021','18','就業保險法第 18 條')+'、<a href="#early">各月份對照</a>');
@@ -330,7 +349,7 @@ function calc(v){
 <script>{
 const $=i=>document.getElementById(i),f=$('f'),ids=[...f.querySelectorAll('input,select')].filter(e=>!e.closest('#sp')).map(e=>e.id);
 // 期限、等待期、天數、領取期間和認定次數以紅字標示，雇主與政府給付同一標準
-const TM=/最遲在原約定的工資給付日給付|應在契約終止時結清|應在[^。，]*?前給付|終止契約後 30 日內|退休之日起 30 日內|應在契約終止時給付|終止契約時都要給付|須在[^。，]*?(?:申請|使用|提出|補正|通知)|退保後 \d+ 年內申請|須在領取期間屆滿前|領取期間屆滿前|就業保險滿 \d+ 個月|持續投保 \d+ 個月|等待期 \d+ 日屆滿|\d+ 次失業再認定|至少 \d+ 次求職紀錄|最長 \d+ 個月|(?:之後每月|每月須親自)辦理失業再認定|依每月認定結果而定|按月發給|約 \d+ 日|\d+ 個月(?=期間，|<\/span>)|起算日越晚|以最後工作日的次日估算/g,red=s=>s.replace(TM,'<span class="tm">$&</span>');
+const TM=/最遲在原約定的工資給付日給付|應在契約終止時結清|應在[^。，]*?前給付|終止契約後 30 日內|退休之日起 30 日內|應在契約終止時給付|終止契約時都要給付|須在[^。，]*?(?:申請|使用|提出|補正|通知)|退保後 \d+ 年內申請|須在領取期間屆滿前|領取期間屆滿前|就業保險滿 \d+ 個月|持續投保 \d+ 個月|等待期 \d+ 日屆滿|\d+ 次失業再認定|至少 \d+ 次求職紀錄|(?:最長|法定上限) \d+ 個月|(?:之後每月|每月須親自)辦理失業再認定|依每月認定結果而定|按月發給|約 \d+ 日|\d+ 個月(?=期間，|<\/span>)|起算日越晚|以最後工作日的次日估算/g,red=s=>s.replace(TM,'<span class="tm">$&</span>');
 document.querySelectorAll('#cond>li,#early li').forEach(e=>e.innerHTML=red(e.innerHTML));
 // 日期欄位：原生欄位保留 ISO 值供計算，畫面由文字欄顯示 YYYY/MM/DD
 const coarse=matchMedia('(pointer:coarse)'),VAL=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
@@ -345,9 +364,16 @@ const dateBox=d=>{const w=document.createElement('span'),t=document.createElemen
  t.addEventListener('blur',()=>{if(get())paint();else if(t.value)t.setAttribute('aria-invalid','true')});paint()};
 f.querySelectorAll('input[type=date]').forEach(dateBox);
 // 欄位顯示與選項依條件調整，不做計算
+// 領取期間依年齡決定上限：先選年齡才開放，預設最長期間；也可自選月數
+let capM=0;const cap=()=>{const a=$('age').value,k=$('k'),m=a===''?0:+a>=45||a==='1'?9:6;if(m===capM)return'';
+ const was=k.value,num=was!==''&&was!=='max',over=num&&m&&+was>m?was:'',o=(x,off)=>{const e=new Option(x+' 個月',x);e.disabled=!!off;return e},grp=(t,L)=>{const g=document.createElement('optgroup');g.label=t;g.append(...L);return g};
+ k.replaceChildren(...(m?[new Option(`最長期間 ${m} 個月`,'max'),grp('自選月數',Array.from({length:m+1},(_,i)=>o(i))),...(m===6?[grp('上限 9 個月：限年滿 45 歲或領有身心障礙證明',[7,8,9].map(x=>o(x,1)))]:[])]:[new Option('請先選年齡','')]));
+ k.disabled=!m;k.value=!m?'':num&&!over?was:'max';$('kh').textContent=m?`上限 ${m} 個月`:'';
+ $('kn').hidden=m!==6;$('kn').textContent=m===6?(over?`原選的 ${over} 個月已不適用，已改為最長期間 6 個月。`:'')+'未滿 45 歲的領取上限是 6 個月，不能選 7 個月以上。領有身心障礙證明時，請在年齡改選「未滿 45 歲，領有身心障礙證明」。':'';
+ capM=m;return over};
 const sync=()=>{const d=$('ym').value==='d',O=$('old').value,show=(i,x)=>$(i).hidden=!x;
  show('hireL',d);show('swL',d&&(O==='open'||O==='paid'));show('pmL',!!$('pay').value);show('ynL',!d&&O!=='all');show('yoL',!d&&(O==='open'||O==='all'));
- const m=+$('age').value>=45?9:6;for(const o of $('k').options)o.hidden=o.disabled=+o.value>=m;if($('k').selectedOptions[0].disabled)$('k').value='max';return fillIns($('ins'),$('end').value)?'原選的投保級距不在新年度的分級表，請重新選擇。':''};
+ const over=cap();return over?`原選的 ${over} 個月已不適用，領取期間已改為最長期間 6 個月。`:fillIns($('ins'),$('end').value)?'原選的投保級距不在新年度的分級表，請重新選擇。':''};
 // 條件一有變動就移除舊結果，按「試算」才重新計算
 let shown=false;
 const say2=(t,bad)=>{$('gs').textContent=t;$('gs').classList.toggle('bad',!!bad)},mark=(i,x)=>{const e=$(i).box||$(i);x?e.setAttribute('aria-invalid','true'):e.removeAttribute('aria-invalid')};
@@ -356,6 +382,9 @@ const touch=t=>{const gone=sync();$('res').hidden=$('quick').hidden=$('jump').hi
 // 匯入區：桌機開啟時暫時顯示在右側，手機在按鈕下方展開
 const wide=matchMedia('(min-width:1000px)'),idle=()=>{const w=wide.matches,h=w?$('dock'):$('slot');if($('sp').parentNode!==h)h.append($('sp'))};
 wide.addEventListener('change',idle);
+// 使用教學
+const help=i=>{const d=$('hd');d.showModal();d.scrollTop=0;if(i==='hm')$(i).scrollIntoView();$(i).focus({preventScroll:true})};
+$('h1b').onclick=()=>help('hs');$('h2b').onclick=()=>help('hm');$('hx').onclick=()=>$('hd').close();$('hd').onclick=e=>{if(e.target===$('hd'))$('hd').close()};
 // 地區只影響辦理地點的顯示，不影響金額
 for(const c in STATIONS)$('area').add(new Option(c,c));
 const dists=()=>{const c=$('area').value;$('dist').replaceChildren(new Option('全部',''),...[...new Set((STATIONS[c]||[]).map(x=>x[3]))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh-Hant')).map(d=>new Option(d,d)));$('dist').disabled=!c};
@@ -365,17 +394,17 @@ const place=()=>{$('an').hidden=!!$('area').value||$('res').hidden;const c=$('ar
  $('stn').innerHTML=c?`<ul class="sl">${show.map(x=>li(x,x[0]===near?'鄰近所選地區':'')).join('')}</ul>${desk.length?`<p class="n">${d}的就業服務台。是否受理失業認定，請先電話確認：</p><ul class="sl">${desk.map(x=>li(x)).join('')}</ul>`:''}${rest.length?`<details><summary>${c}其他就業中心與服務站</summary><ul class="sl">${rest.map(x=>li(x)).join('')}</ul></details>`:''}<p class="n">可在就近的公立就業服務機構辦理。<a href="https://job.taiwanjobs.gov.tw/internet/index/service_location.aspx" target="_blank" rel="noopener noreferrer">查詢全部據點</a>，客服專線 0800-777-888。</p>`:`<p>在「離職條件」選擇所在縣市後，這裡會列出就業服務機構的地址和電話。也可以<a href="https://job.taiwanjobs.gov.tw/internet/index/service_location.aspx" target="_blank" rel="noopener noreferrer">查詢全部據點</a>，或撥打 0800-777-888。</p>`};
 // 最後工作日預設與通知日同一天；自行填過或由辨識帶入後，不再跟著通知日變動
 let own=false;for(const n of['input','change'])f.addEventListener(n,e=>{const i=e.target;if(i===$('end')||i===$('end').box)own=!!($('end').value||$('end').box.value);else if((i===$('note')||i===$('note').box)&&!own){$('end').value=$('note').value;mark('end',0)}});
-const NEED=[['end','最後工作日'],['yn','新制年資'],['yo','未結清的舊制年資'],['hire','到職日'],['avg','近 6 個月平均工資']];
+const NEED=[['end','最後工作日'],['yn','新制年資'],['yo','未結清的舊制年資'],['hire','到職日'],['avg','近 6 個月平均工資'],['age','離職時年齡']];
 const go=()=>{touch();const odd=[...f.querySelectorAll('.dt input[type=date]')].find(d=>!d.closest('#sp')&&d.box.offsetParent&&d.box.value&&!d.value);if(odd){odd.box.setAttribute('aria-invalid','true');say2('尚未試算。日期請用 YYYY/MM/DD 格式，例如 2027/01/31。',1);odd.focus();return}
  const miss=NEED.filter(([i])=>{const e=$(i),x=!e.closest('label').hidden&&(e.value===''||(i==='avg'||i==='yo')&&+e.value===0);mark(i,x);return x});
  if(miss.length){say2('尚未試算，請填寫：'+miss.map(x=>x[1]).join('、')+'。',1);$(miss[0][0]).focus();return}
  const r=calc(Object.fromEntries(ids.map(i=>[i,$(i).value])));if(!r||r.err){say2('尚未試算。'+(r?.err||'請檢查填寫的條件。'),1);return}
- draw(r);shown=true;$('wait').hidden=$('sk0').hidden=true;$('res').hidden=$('quick').hidden=$('jump').hidden=false;place();if(wide.matches)quit();$('gb').classList.add('dn');$('go').textContent='✓ 已試算';say2('結果已依目前條件計算。');
+ draw(r);shown=true;$('kn').hidden=true;$('wait').hidden=$('sk0').hidden=true;$('res').hidden=$('quick').hidden=$('jump').hidden=false;place();if(wide.matches)quit();$('gb').classList.add('dn');$('go').textContent='✓ 已試算';say2('結果已依目前條件計算。');
  $('oh').focus({preventScroll:true});if(!wide.matches||$('oh').getBoundingClientRect().top<0)$('out').scrollIntoView()};
 const draw=r=>{const RN=r.U&&r.k?(r.auto?`以 ${fmt(r.rd)} 辦理求職登記估算（${r.wd===6||r.wd===0?`最後工作日的次日為週${r.wd?'六':'日'}，改以下一個週一計`:'假設為最後工作日的次日'}）`:`依 ${fmt(r.rd)} 辦理求職登記估算`)+`，失業給付自 ${fmt(r.st)} 起算。登記日每延後 1 日，起算日也延後 1 日。`:'';$('rn').textContent=RN;$('rn').hidden=!RN;place();
  const seg=[[r.retire?'資遣費與舊制退休金':'資遣費',r.S,'law'],['預告期間工資',r.N,'no'],['特休未休工資',r.L,'lv']].filter(x=>x[1]>0);
  $('bars').innerHTML=red(`<div class="bar"><div><span>雇主依法應給付</span><b>${money(r.law)}</b></div><div class="t">${seg.map(x=>`<i style="width:${x[1]/r.law*100}%;background:var(--${x[2]})"></i>`).join('')}</div><div class="k">${seg.map(x=>`<span><i style="background:var(--${x[2]})"></i>${x[0]} ${money(x[1])}</span>`).join('')}</div></div>`
- +(r.U?`<div class="bar"><div><span>失業給付估算，<span class="tm">${r.k} 個月</span> <i class="src">中央</i></span><b>${money(r.got)}</b></div><p>每月約 ${money(r.um)}，由勞保局按月發給，依每月認定結果而定。最長 ${r.mon} 個月。${r.bonus?'':'領完前就業，可申請<a href="#early">獎助津貼</a>。'}</p>@@</div>`:'')
+ +(r.U?`<div class="bar"><div><span>失業給付估算，<span class="tm">預計領 ${r.k} 個月</span> <i class="src">中央</i></span><b>${money(r.got)}</b></div><p>每月約 ${money(r.um)}，由勞保局按月發給，依每月認定結果而定。</p><p>法定上限 ${r.mon} 個月（${CAP(r.mon)}）。依據：${LAW('N0050021','16','就業保險法第 16 條')}。${r.bonus?'':'領完前就業，可申請<a href="#early">獎助津貼</a>。'}</p>@@</div>`:'')
  +(r.bonus?`<div class="bar"><div><span>提早就業獎助津貼估算 <i class="src">中央</i></span><b>${money(r.bonus)}</b></div><p>再就業並參加就業保險滿 3 個月後，可一次請領。<a href="#early">各月份對照</a></p></div>`:'')
  +(r.U?`<div class="bar" id="sum"><div><span>合計估算</span><b>${money(r.all)}</b></div><p>雇主給付 ${money(r.law)}，政府給付估算 ${money(r.got+r.bonus)}。</p></div>`:'')+(r.sal?`<div class="bar" id="sal"><div><span>當月薪資結算，${r.sal.net<0?'應返還':'應給付'}</span><b>${money(Math.abs(r.sal.net))}</b></div><p>${r.sal.full?`溢領薪資 ${money(r.sal.back)}`:`當月應給薪資 ${money(r.sal.due)}`}，${r.sal.full?'抵減':'加計'}特休未休工資 ${money(r.L)}。單獨列出，不計入合計。</p></div>`:'')).replace('@@',RN?`<p class="tm">${RN}</p>`:'');
  $('quick').innerHTML=`<span>雇主給付 ${money(r.law)}</span><span>${r.U?`合計估算 ${money(r.all)}`:'查看結果'}</span>`;
@@ -387,11 +416,11 @@ const draw=r=>{const RN=r.U&&r.k?(r.auto?`以 ${fmt(r.rd)} 辦理求職登記估
  const T={ok:'雇主給付',no:'不適用',do:'需申請或確認',pay:'薪資結算'};
  $('items').innerHTML=['ok','pay','do','no'].flatMap(k=>r.items.filter(i=>i.st===k)).map(i=>`<div class="it"><div><h3><span class="tag ${i.st}">${T[i.st]}</span>${i.name}</h3>${i.amt?`<b>${money(i.amt)}</b>`:''}</div><p>${red(i.why)}</p>${i.due?`<p><strong>${red(i.due)}</strong></p>`:''}${i.law?`<p class="n">依據：${i.law}</p>`:''}</div>`).join('');
  const qs=[...new Set(r.early.filter(x=>x.b).map(x=>x.q))];
- $('et').innerHTML=r.U?`<table class="ex"><caption>依填寫的條件估算：每月失業給付 ${money(r.um)}，最長 ${r.mon} 個月，津貼比例 ${qs.map(q=>q*100+'%').join(' 或 ')}${qs.length>1?'（依就業日）':''}。領滿該月數後就業，並投保滿 3 個月。金額單位為元。</caption><tr><th scope="col">領取月數</th><th scope="col">已領失業給付</th><th scope="col">可領回津貼</th><th scope="col">合計</th></tr>${r.early.map(x=>`<tr${x.n===r.k?' class="on"':''}><td>${x.n} 個月${x.n===r.mon?'（領滿）':''}</td><td>${money(x.got).slice(0,-2)}</td><td>${money(x.b).slice(0,-2)}${qs.length>1&&x.b?`（${x.q*100}%）`:''}</td><td>${money(x.all).slice(0,-2)}</td></tr>`).join('')}</table>${r.k?`<p class="n">底色列為本次試算選擇的領取期間。合計不含新工作的薪資。</p>`:''}`:'<p>依填寫的條件不能請領失業給付，因此不適用這筆津貼。</p>';
+ $('et').innerHTML=r.U?`<table class="ex"><caption>依填寫的條件估算：每月失業給付 ${money(r.um)}，法定上限 ${r.mon} 個月，津貼比例 ${qs.map(q=>q*100+'%').join(' 或 ')}${qs.length>1?'（依就業日）':''}。領滿該月數後就業，並投保滿 3 個月。金額單位為元。</caption><tr><th scope="col">領取月數</th><th scope="col">已領失業給付</th><th scope="col">可領回津貼</th><th scope="col">合計</th></tr>${r.early.map(x=>`<tr${x.n===r.k?' class="on"':''}><td>${x.n} 個月${x.n===r.mon?'（領滿）':''}</td><td>${money(x.got).slice(0,-2)}</td><td>${money(x.b).slice(0,-2)}${qs.length>1&&x.b?`（${x.q*100}%）`:''}</td><td>${money(x.all).slice(0,-2)}</td></tr>`).join('')}</table>${r.k?`<p class="n">底色列為本次試算選擇的領取期間。合計不含新工作的薪資。</p>`:''}`:'<p>依填寫的條件不能請領失業給付，因此不適用這筆津貼。</p>';
  $('tn').innerHTML=red((r.U&&r.k?`最後工作日到第 ${r.k} 個月給付期間末日約 ${r.days} 日。`:'')+'日期為依填寫條件的估算，實際入帳日以雇主和勞保局為準。預告期間工資的發給日未列入。');
  $('tl').innerHTML=r.tl.map(x=>`<li><b${/^(最後工作日|求職登記)$/.test(x[1])&&!(r.auto&&x[1]==='求職登記')?'':' class="tm" style="font-weight:700"'}>${fmt(x[0])}</b><div><strong>${x[1]}</strong><br>${red(x[2])}</div></li>`).join('');
  $('cov').innerHTML=r.cov.map(x=>`<div class="it"><h3>${x[0]}</h3><p>${red(x[1])}</p></div>`).join('')};
-const clear=root=>{root.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);root.querySelectorAll('select').forEach(e=>e.selectedIndex=0);root.querySelectorAll('details').forEach(e=>e.open=false);if(root===f){own=false;dists();place()}NEED.forEach(([i])=>mark(i,0));shown=false;touch()};
+const clear=root=>{root.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);root.querySelectorAll('select').forEach(e=>e.selectedIndex=0);root.querySelectorAll('details').forEach(e=>e.open=false);if(root===f){own=false;dists();place()}NEED.forEach(([i])=>mark(i,0));shown=false;touch();$('kn').hidden=true};
 f.addEventListener('input',e=>{if(e.target.id==='area'||e.target.id==='dist'){if(e.target.id==='area')dists();place();return}if(!e.target.closest('#sp')){e.target.removeAttribute('aria-invalid');touch()}});
 // 拍照或匯入：影像和檔案只存在記憶體，辨識後清空
 const FL=[['yn','新制年資（年）'],['yo','舊制年資（年），沒有則留空'],['avg','近 6 個月平均工資'],['last','離職前月固定薪資'],['ins','離職前月勞保投保級距'],['age','年齡（歲）'],['end','最後工作日']];
@@ -409,7 +438,7 @@ const run=async src=>{const me=++job;$('sr').hidden=true;$('sp').classList.remov
  catch(e){if(me===job)st(e?.name==='PasswordException'?'這份 PDF 有密碼保護，無法讀取。請改用截圖。':e?.name==='InvalidPDFException'||e?.name==='InvalidStateError'||e?.name==='EncodingError'?'無法讀取這個檔案。':'這個瀏覽器無法執行辨識，請直接填寫欄位。')}finally{free(best?.r)}};
 const picture=async function*(p){const b=await createImageBitmap(p),s=Math.min(1,3000/b.width),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();yield c};
 const pages=async function*(p){const M=await import('./ocr/pdf-open.js'),d=await M.openPdf(p);try{for(let n=1;n<=Math.min(d.pages,5);n++)yield await d.page(n)}finally{d.close()}};
-const take=p=>{reset();$('sp').hidden=false;if(p.type==='application/pdf'||/\.pdf$/i.test(p.name))run(()=>pages(p));else if(p.type.startsWith('image/'))run(()=>picture(p));else st('只能辨識圖片或 PDF 檔。')};
+const take=p=>{if($('hd').open)$('hd').close();reset();$('sp').hidden=false;if(p.type==='application/pdf'||/\.pdf$/i.test(p.name))run(()=>pages(p));else if(p.type.startsWith('image/'))run(()=>picture(p));else st('只能辨識圖片或 PDF 檔。')};
 const files=e=>[...(e.dataTransfer?.types||[])].includes('Files'),drag=x=>document.body.classList.toggle('drag',x);
 addEventListener('paste',e=>{const p=e.clipboardData?.files[0];if(p){e.preventDefault();take(p)}});
 addEventListener('dragover',e=>{if(files(e)){e.preventDefault();drag(true)}});addEventListener('dragleave',e=>{if(!e.relatedTarget)drag(false)});
