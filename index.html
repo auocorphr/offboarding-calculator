@@ -124,6 +124,7 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 .bar .tx1{display:grid}.tx1 span{padding-right:4px;line-height:1.4}.tx1 strong{display:block;white-space:nowrap;color:var(--ink);font-size:14px}#bars .bar .tx1{margin:6px 0}.tx1 span:last-child{padding:0}@media(max-width:360px){.tx1 strong{font-size:13px}.tx1 span{font-size:12px}}
 #bars .bar .txf{margin:2px 0 4px;font-size:14px;color:var(--ink);line-height:1.5}.txf strong{font-size:20px;color:var(--law)}.txf span{white-space:nowrap}.txf small{display:block;font-size:13px;color:var(--mut)}@media(min-width:600px){#bars .bar .txf{font-size:15px}.txf small{display:inline;margin-left:10px}}
 @media(min-width:1000px){main:has(#gb.dn) #shared .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#avgR{scroll-margin-top:52px}.fx .hw strong{white-space:nowrap}@media(max-width:599px){.fx .hw{grid-column:1/-1}.fx dt.hw{padding-bottom:0}.fx dd.hw{border-top:0;padding-top:2px;font-size:14px;line-height:1.7}}@media(max-width:380px){.fx dd.hw{font-size:13px}}.fx dd>span:not(.tm):not([style]){display:block;font-variant-numeric:tabular-nums}.fx dd>span+small{margin-left:0!important}#insH strong{color:var(--ink)}@media(min-width:1000px){form #insH.all{grid-column:1/-1;order:1}}
 </style></head><body>
 <header><div class="w"><h1>資遣給付試算</h1><p>依台灣勞動法規估算金額、時程和請領條件。只在瀏覽器內計算，不上傳、不儲存。請勿輸入可識別個人身分的資料。</p><div class="hb"><button type="button" id="h1b">使用教學</button><button type="button" id="h2b"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M5 8v9h10V8M10 9.5v5M7.5 12h5"/></svg>加到主畫面</button></div></div></header>
 <main class="w">
@@ -152,6 +153,8 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <label id="avgL">近 6 個月平均工資 <small>必填</small><input id="avg" type="number" inputmode="numeric" min="0" placeholder="必填，輸入金額"></label>
 <label>離職前月固定薪資<input id="last" type="number" inputmode="numeric" min="0" placeholder="同平均工資"></label>
 <label class="full">離職前月勞保投保級距<select id="ins"><option value="">依平均工資推估</option></select></label>
+<p class="n all" id="insH" role="status" style="margin:0" hidden></p>
+<p class="n all" id="avgN" style="margin:0">部分請假期間不計入平均工資。<a href="#avgR">計算期間</a></p>
 </div>
 <h3 class="fh">年齡與失業給付條件</h3><div class="g">
 <label id="ageL">離職時年齡 <small>決定月數上限</small><select id="age"><option value="">必填，請選擇</option><option value="0">未滿 45 歲</option><option value="1">未滿 45 歲，領有身心障礙證明</option><option value="45">45 至 54 歲</option><option value="55">55 至 59 歲</option><option value="60">60 至 64 歲</option><option value="65">65 歲以上</option></select></label>
@@ -230,9 +233,11 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <li><strong>勞保老年給付：</strong>會影響。已領老年給付者不能請領失業給付；領取失業給付期間改領老年給付，失業給付就停止發給。2027 年取消 65 歲投保上限後，已領老年給付者仍不能參加就業保險。<a href="https://www.bli.gov.tw/0017378.html" target="_blank" rel="noopener noreferrer">勞保局說明</a>、<a href="https://www.mol.gov.tw/media/pvoj102c/%E5%B0%B1%E6%A5%AD%E4%BF%9D%E9%9A%AA%E6%B3%95%E9%83%A8%E5%88%86%E6%A2%9D%E6%96%87%E4%BF%AE%E6%AD%A3%E6%96%B0%E5%88%B6q-a.pdf?mediaDL=true" target="_blank" rel="noopener noreferrer">勞動部修法問答</a></li>
 <li><strong>反過來看：</strong>領失業給付不會減少勞保年資，也不影響日後請領老年給付。領滿後重新起算的是就業保險年資。<a href="https://www.bli.gov.tw/0102792.html" target="_blank" rel="noopener noreferrer">勞保局說明</a></li></ul></section></div>
 </main>
-<section class="r"><div class="w"><h2>計算規則與出處</h2><p class="n">法規核對日期：2026 年 12 月 31 日。適用台灣勞動基準法。結果是估算，不是法律意見；個案請洽當地勞工局或 1955 專線。</p>
+<section class="r"><div class="w"><h2>計算規則與出處</h2><p class="n">法規核對日期：2027 年 1 月 1 日。適用台灣勞動基準法。結果是估算，不是法律意見；個案請洽當地勞工局或 1955 專線。</p>
 <details><summary>資遣費與舊制退休金</summary><ul>
 <li>終止事由：以勞基法第 11 條第 1 至 4 款（歇業、虧損、業務緊縮或性質變更）試算。適用其他事由時，預告期間工資等項目可能不同。</li>
+<li id="avgR">平均工資的計算期間：離職當日前 6 個月。職業災害醫療、普通傷病假、生理假、產假、家庭照顧假、安胎休養、留職停薪等期間的工資和日數不計入。<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=2" target="_blank" rel="noopener noreferrer">勞基法施行細則第 2 條</a></li>
+<li>2027 年 1 月 1 日起，另有兩種期間不計入平均工資：為親自照顧家庭成員請的事假，以及育兒假。2026 年離職者不受影響。<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032243/ch08/type2/gov82/num54/Eg.pdf" target="_blank" rel="noopener noreferrer">勞動部 2026 年 12 月 31 日令</a></li>
 <li>新制：每滿 1 年給 0.5 個月平均工資，未滿 1 年按比例，最高 6 個月。<a href="https://www.mol.gov.tw/1607/28162/28540/28564/28568/30457/">勞動部說明</a></li>
 <li>舊制：每滿 1 年給 1 個月平均工資，未滿 1 個月以 1 個月計。新舊年資分段計算後相加。<a href="https://www.mol.gov.tw/1607/28162/28296/81778/81793/81935/">勞動部說明</a></li>
 <li>有舊制年資，且符合勞基法第 53 條自請退休條件者，舊制年資改以第 55 條退休金計算：前 15 年每年 2 個基數，之後每年 1 個，最高 45 個。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030001">勞動基準法</a></li>
@@ -253,7 +258,7 @@ body.drag{outline:4px solid #0a7a4c;outline-offset:-4px}body.drag #dz{background
 <li>投保年齡：2026 年 12 月 31 日以前上限為 65 歲，2027 年起取消；已領勞保老年給付或公教人員保險養老給付者不適用。<a href="https://www.mol.gov.tw/media/pvoj102c/%E5%B0%B1%E6%A5%AD%E4%BF%9D%E9%9A%AA%E6%B3%95%E9%83%A8%E5%88%86%E6%A2%9D%E6%96%87%E4%BF%AE%E6%AD%A3%E6%96%B0%E5%88%B6q-a.pdf?mediaDL=true" target="_blank" rel="noopener noreferrer">勞動部修法問答</a></li>
 <li>投保級距選項：依離職前一個月所屬年度的勞工保險投保薪資分級表（<a href="https://www.bli.gov.tw/Files/25661" target="_blank" rel="noopener noreferrer">2026 年</a>、<a href="https://www.bli.gov.tw/Files/26684" target="_blank" rel="noopener noreferrer">2027 年</a>）。標示「就業保險」的 48,200 元和 50,600 元，來自 2027 年 1 月 1 日施行的<a href="https://www.bli.gov.tw/Files/26857" target="_blank" rel="noopener noreferrer">就業保險投保薪資分級表</a>。庇護性就業專用級距沒有列入。</li>
 <li>投保級距上限：2026 年的月份為 45,800 元，2027 年起的月份為 50,600 元（<a href="https://www.bli.gov.tw/Files/26857" target="_blank" rel="noopener noreferrer">就業保險投保薪資分級表</a>，2026 年 12 月 30 日發布）。</li>
-<li>失業給付以離職當月起前 6 個月的平均月投保薪資計算。未選級距時，依平均工資逐月推估：2026 年的月份用 2026 年分級表，2027 年的月份用新表，再取 6 個月平均。已選級距時，以所選級距計；這 6 個月內級距有調整時，實際金額會不同。</li>
+<li>失業給付以離職當月起前 6 個月的平均月投保薪資計算。未選級距，或選 45,800 元而平均工資較高時，依平均工資逐月推估：2026 年的月份用 2026 年分級表，2027 年的月份用新表，再取 6 個月平均。選 48,200 元或 50,600 元時，2026 年的月份以 45,800 元計。選其他級距時，以所選級距計。實際金額以這 6 個月申報的投保薪資為準。</li>
 <li>提早就業獎助津貼為尚未請領失業給付金額的 60%，有眷屬加給時依最後一次給付金額計算。<a href="https://www.bli.gov.tw/0100406.html">勞保局試算說明</a></li>
 <li>給付自求職登記第 8 日起算（2026 年登記者為第 15 日），每期以 30 日估算。</li>
 <li>申請期間為離職退保翌日起 2 年內。求職登記日未填時，以最後工作日的次日估算；次日為週六或週日時，改以下一個週一估算。國定假日未納入。<a href="https://emps.wda.gov.tw/Internet/Index/labor-benefits.aspx">勞動力發展署</a></li>
@@ -283,7 +288,12 @@ const fmt=d=>`${d.getUTCFullYear()} 年 ${d.getUTCMonth()+1} 月 ${d.getUTCDate(
 const G115=[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800],G116=[30900,...G115.slice(2)];
 // 投保級距選單：依離職前一個月所屬年度的勞工保險投保薪資分級表。PT 為薪資未達最低工資的部分工時級距，DR 為 2027 年起就業保險分級表高於勞工保險上限的級距
 const PT=[11100,12540,13500,15840,16500,17280,17880,19047,20008,21009,22000,23100,24000,25250,26400,27600,28590],DR=[48200,50600];
-const grades=end=>(end||new Date().toISOString().slice(0,10))<'2027-02-01'?{y:'2026',g:G115,d:[],p:PT}:{y:'2027',g:G116,d:DR,p:[...PT,29500]};
+// 2027 年 1 月離職：離職前一個月仍是 2026 年的表，另列 1 月起適用的就業保險級距
+const grades=end=>(end=end||new Date().toISOString().slice(0,10))<'2027-01-01'?{y:'2026',g:G115,d:[],p:PT}:end<'2027-02-01'?{y:'2027-01',g:G115,d:DR,p:PT}:{y:'2027',g:G116,d:DR,p:[...PT,29500]};
+// 失業給付用的平均月投保薪資：離職當月起前 6 個月中，n26 個月用 2026 年分級表，其餘用 2027 年起的就業保險分級表。
+// 未選級距，或所選級距受 2026 年上限影響（45,800 元而平均工資較高、48,200 元以上）時逐月計算；其他以所選級距計
+const insMix=(end,sel,avg)=>{const pick=L=>L.find(g=>g>=avg)||L.at(-1),m=+end.slice(5,7),n26=end<'2027-01-01'?6:end<'2028-01-01'?Math.max(0,6-m):0,top=DR.includes(sel),by=!sel||n26<6&&(top||sel===45800&&avg>45800),low=sel?Math.min(sel,45800):pick(G115),high=top?sel:pick([...G116,...DR]),ins=by?(low*n26+high*(6-n26))/6:sel,mo=(a,b)=>a===b?`${a} 月`:`${a} 至 ${b} 月`,w=top?'':'推估';
+ return{n26,ins,by,low,high,w,m1:mo(m+7,12),m2:mo(1,m),txt:n26===6?'':by&&n26&&low!==high?`2026 年 ${mo(m+7,12)} ${money(low)}，2027 年 ${mo(1,m)}${w} <strong>${money(high)}</strong>，平均 ${money(ins)}`:by&&!n26&&sel===45800?`就業保險級距${w}為 <strong>${money(high)}</strong>`:!by&&n26?'以所選級距計；近 6 個月級距有調整時，實際金額會不同':''}};
 // 年度改變時重建選項；原本的級距不在新年度的表上就回到未選擇，並傳回 true
 const fillIns=(e,end)=>{const t=grades(end);if(e.dataset.y===t.y)return false;const v=e.value,was=e.selectedOptions[0].parentElement.tagName,o=(x,s='')=>new Option(x.toLocaleString('en-US')+' 元'+s,x),p=document.createElement('optgroup');p.label='部分工時（未達最低工資）';p.append(...t.p.map(x=>o(x)));
  e.replaceChildren(e.options[0],...t.g.map(x=>o(x)),...t.d.map(x=>o(x,'（就業保險）')),p);e.dataset.y=t.y;e.value=v;if(e.selectedIndex<0||e.selectedOptions[0].parentElement.tagName!==was)e.selectedIndex=0;return e.value!==v};
@@ -341,10 +351,7 @@ function calc(v){
   const how=!off?'當月全月在職，以整月薪資計':pm==='act'?`月薪 ${money(last)} ÷ 當月 ${dm} 日 × 在職 ${d} 日`:pm==='d30'?`月薪 ${money(last)} － 月薪 ÷ 30 × 未在職 ${off} 日`:`月薪 ${money(last)} ÷ 30 × 在職 ${Math.min(d,30)} 日`;
   put('當月薪資結算（未計入合計）',null,'pay',`${how}，當月應給薪資為 ${money(due)}。${full?(back?`已按整月發放 ${money(last)}，溢領 ${money(back)}。`:'已按整月發放，沒有溢領。'):'當月薪資尚未發放。'}${L?`特休未休工資 ${money(L)} 已列在雇主給付，請勿重複加總。`:'沒有填寫未休的特休日數。'}相抵後${net<0?'應返還':'應給付'} ${money(Math.abs(net))}。${sal.est?'未填月固定薪資，以平均工資代替。':''}未扣除勞健保自付額和所得稅。${back?'工資應全額直接給付勞工，溢領金額和扣回方式須由勞雇雙方確認。':''}`,
    full?'':'應在契約終止時結清，'+LATE,(back?LAW('N0030001','22','勞動基準法第 22 條第 2 項')+'、':'')+LAW('N0030002','9','施行細則第 9 條')+'、'+MOLP+(full?'':'、'+MOLW))}
- // 未選級距時逐月推估再平均：離職當月起前 6 個月中，n26 個月用 2026 年分級表，其餘用 2027 年起的就業保險分級表
- const pick=L=>L.find(g=>g>=avg)||L.at(-1),n26=v.end<'2027-01-01'?6:v.end<'2028-01-01'?Math.max(0,6-v.end.slice(5,7)):0,ins=+v.ins||(pick(G115)*n26+pick([...G116,...DR])*(6-n26))/6,labor=+v.ins||pick(v.end<'2027-07-01'?G115:G116),
-  // 已選級距但 6 個月內可能有不同級距時的提醒
-  insN=!+v.ins||n26===6?'':ins===45800&&avg>45800?'以所選級距計；2027 年起就業保險級距最高 50,600 元，實際平均可能較高':n26?'以所選級距計；近 6 個月級距有調整時，實際金額會不同':'',dep=Math.min(2,+v.dep),cap=v.end<'2027-01-01'?45800:50600,ui=Math.min(ins,cap),over65=age>=65&&v.end<'2027-01-01',um=ui*(.6+dep*.1),mon=age>=45||age===1?9:6,U=v.insy==='1'&&!over65?um*mon:0;
+ const pick=L=>L.find(g=>g>=avg)||L.at(-1),mx=insMix(v.end,+v.ins,avg),{n26,ins,txt:insN}=mx,labor=+v.ins||pick(v.end<'2027-07-01'?G115:G116),dep=Math.min(2,+v.dep),cap=v.end<'2027-01-01'?45800:50600,ui=Math.min(ins,cap),over65=age>=65&&v.end<'2027-01-01',um=ui*(.6+dep*.1),mon=age>=45||age===1?9:6,U=v.insy==='1'&&!over65?um*mon:0;
  const k=U?(v.k==='max'||v.k===''?mon:Math.min(+v.k,mon)):0,n1=add(end,1),wd=n1.getUTCDay(),rd=P(v.reg)||add(n1,wd===6?2:wd===0?1:0);
  if(rd<end)return{err:'求職登記日不能早於最後工作日。'};if(rd>addM(end,24))return{err:'求職登記日已超過離職後 2 年的申請期限。'};
  const wait=v2027(rd)?7:14,st=add(rd,wait),fin=add(st,30*k-1),job=add(fin,1),got=um*k,rate=v2027(job)?.6:.5,bonus=k>0&&k<mon?um*(mon-k)*rate:0,
@@ -365,7 +372,7 @@ function calc(v){
   ['就業保險','離職當日退保，沒有自願續保的規定。'],
   ['全民健康保險',`離職後須改以眷屬身分或在戶籍地公所投保。公所投保每人每月 826 元（2026 年）。${k?`領取失業給付的 ${k} 個月期間，本人和離職時隨同投保的眷屬可獲自付健保費補助。`:'領取失業給付期間，自付健保費可獲補助。'}`],
   ['國民年金','年滿 25 歲、未滿 65 歲，且沒有參加勞保等社會保險時，由勞保局主動納保。一般自付額每月 1,329 元（2026 年）。']];
- return{nx,guess:!+v.ins&&U?ui:0,g27:n26<6,insN,early,sal,rd,st,auto:!v.reg,wd,items,tl,cov,k,got,bonus,fin,days:Math.round((fin-end)/DAY),all:S+N+L+got+bonus,S,N,L,U,um,mon,law,ty,free:t1,taxable,wh:taxable*.06,inc,t2,tot,retire,old,oldPaid:O==='paid'}}
+ return{nx,guess:!+v.ins&&U?ui:0,g27:n26<6,insN,mx,ui,dep,early,sal,rd,st,auto:!v.reg,wd,items,tl,cov,k,got,bonus,fin,days:Math.round((fin-end)/DAY),all:S+N+L+got+bonus,S,N,L,U,um,mon,law,ty,free:t1,taxable,wh:taxable*.06,inc,t2,tot,retire,old,oldPaid:O==='paid'}}
 </script>
 <script>{
 const $=i=>document.getElementById(i),f=$('f'),ids=[...f.querySelectorAll('input,select')].filter(e=>!e.closest('#sp')).map(e=>e.id);
@@ -398,7 +405,9 @@ const sync=()=>{const d=$('ym').value==='d',O=$('old').value,show=(i,x)=>$(i).hi
 // 條件一有變動就移除舊結果，按「試算」才重新計算
 let shown=false;
 const say2=(t,bad)=>{$('gs').textContent=t;$('gs').classList.toggle('bad',!!bad)},mark=(i,x)=>{const e=$(i).box||$(i);x?e.setAttribute('aria-invalid','true'):e.removeAttribute('aria-invalid')};
-const touch=t=>{const gone=sync();$('res').hidden=$('quick').hidden=$('jump').hidden=true;for(const i of['bars','say','items','tn','tl','et','cov','quick'])$(i).replaceChildren();$('an').hidden=true;$('wait').hidden=$('sk0').hidden=false;$('gb').classList.remove('dn');label();
+// 級距提示：2027 年離職時，顯示各月份用哪一級
+const insHint=()=>{const e=$('end').value,a=+$('avg').value,h=$('insH'),x=e>='2027-01-01'?a>0?(q=>q.by?q.txt:'')(insMix(e,+$('ins').value,a)):'2027 年 1 月起，就業保險級距最高為 <strong>50,600 元</strong>，填入平均工資後逐月推估':'';if(h.dataset.t!==x){h.dataset.t=x;h.innerHTML=x&&`失業給付級距：${x}。`}h.hidden=!x};
+const touch=t=>{const gone=sync();insHint();$('res').hidden=$('quick').hidden=$('jump').hidden=true;for(const i of['bars','say','items','tn','tl','et','cov','quick'])$(i).replaceChildren();$('an').hidden=true;$('wait').hidden=$('sk0').hidden=false;$('gb').classList.remove('dn');label();
  $('wait').textContent=shown?'條件已變更，先前的結果已移除。按「重新試算」顯示新結果。':'填好條件後，按「試算」顯示結果。';say2(t||gone||(shown?'條件已變更，尚未重新試算。':'尚未試算。'));idle()};
 // 只有一個試算按鈕：核對辨識結果時改為「已核對，試算」，桌機移到核對欄位下方
 let asked='',busy=false;const review=()=>!$('sp').hidden&&!$('sr').hidden,label=()=>{const v=review(),g=$('gb');$('go').textContent=v?'已核對，試算':g.classList.contains('dn')?'✓ 已試算':shown?'重新試算':'試算';const h=v&&wide.matches?$('sr'):f;if(g.parentNode!==h)h===f?f.insertBefore(g,$('cb')):h.append(g)};
@@ -441,6 +450,7 @@ const place=()=>{$('an').hidden=!!$('area').value||$('res').hidden;const c=$('ar
 // 兩個日期預設同一天：填其中一欄就帶入另一欄；自行填過的欄位不覆寫，兩者不同時顯示已扣除的預告日數
 let own=false,ownN=false;const nd=()=>{const a=P($('note').value),b=P($('end').value),g=a&&b?Math.round((b-a)/DAY):0;$('nd').hidden=!g;$('nd').textContent=g>0?`通知日比最後工作日早 ${g} 日，試算會扣除已預告的 ${g} 日。`:g<0?'通知日晚於最後工作日，請修正。':''};
 for(const n of['input','change'])f.addEventListener(n,e=>{const i=e.target,E=$('end'),N=$('note'),e1=i===E||i===E.box,n1=i===N||i===N.box;if(e1){own=!!(E.value||E.box.value);if(!ownN&&E.value)N.value=E.value}else if(n1){ownN=!!(N.value||N.box.value);if(!own&&N.value){E.value=N.value;mark('end',0)}}if(e1||n1)nd()});
+$('avgN').querySelector('a').addEventListener('click',()=>{$('avgR').closest('details').open=true});
 const NEED=[['end','最後工作日'],['yn','新制年資'],['yo','未結清的舊制年資'],['hire','到職日'],['avg','近 6 個月平均工資'],['age','離職時年齡']];
 const go=()=>{touch();const odd=[...f.querySelectorAll('.dt input[type=date]')].find(d=>!d.closest('#sp')&&d.box.offsetParent&&d.box.value&&!d.value);if(odd){odd.box.setAttribute('aria-invalid','true');say2('尚未試算。日期請用 YYYY/MM/DD 格式，例如 2027/01/31。',1);odd.focus();return}
  const miss=NEED.filter(([i])=>{const e=$(i),x=!e.closest('label').hidden&&(e.value===''||(i==='avg'||i==='yo')&&+e.value===0);mark(i,x);return x});
@@ -453,10 +463,13 @@ const tax=r=>{if(!(r.inc>0&&r.free>0))return'';const max=r.t2*1.25,at=x=>Math.mi
   end=r.taxable>0?'部分應稅':'免稅，在額度內';
  return`<div class="bar" id="tax"><div><span>退職所得課稅試算</span><strong>${end}</strong></div><p class="txf">年資 <strong>${num(r.ty)} 年</strong> × 206,000 元 <span>= 免稅額度 <b>${money(r.free)}</b></span>${up?`<small>實際年資 ${say(r.tot)}，尾數以${r.ty%1?'半年':' 1 年'}計</small>`:''}</p><p class="tx0"><span style="left:${p}%;transform:translateX(-${p}%)">本次 ${money(r.inc)}</span></p><p class="tx" role="img" aria-label="本次 ${money(r.inc)}；${no(r.free)} 元以內免稅，超過後到 ${no(r.t2)} 元之間半數計入所得，再超過的部分全數計入所得"><i style="width:${a}%"></i><i class="h" style="width:${b-a}%"></i><i class="f" style="width:${100-b}%"></i><u style="width:${p}%"></u><s style="left:${p}%"></s></p><p class="tx1" style="grid-template-columns:${a}fr ${b-a}fr ${100-b}fr"><span><strong>免稅</strong>${no(r.free)} 元以內</span><span><strong>半數計入</strong>到 ${no(r.t2)} 元</span><span><strong>全數計入</strong>超過部分</span></p>${r.taxable>0?`<dl class="fx"><dt>應稅金額</dt><dd><strong>${money(r.taxable)}</strong></dd><dt>預估扣繳</dt><dd><strong>${money(r.wh)}</strong><small>應稅金額的 6%，實際稅額依年度所得稅申報結果</small></dd></dl>`:''}<p>${r.retire?'資遣費、舊制退休金':'資遣費'}和預告期間工資合計，${r.taxable>0?`超過免稅額度 ${money(r.inc-r.free)}`:`為免稅額度的 ${pc<1?'不到 1':Math.floor(pc)}%`}，不含失業給付${r.L?'和特休未休工資':''}。</p></div>`};
 const draw=r=>{const early27=!v2027(r.rd)&&v2027(r.st),dn=v2027(r.rd)?8:15,
-  WHY=r.U&&r.k?[`${r.auto?`假設 ${fmt(r.rd)} 辦理求職登記（${r.wd===6||r.wd===0?`最後工作日的次日為週${r.wd?'六':'日'}，改以下一個週一計`:'最後工作日的次日'}）`:`依 ${fmt(r.rd)} 辦理求職登記估算`}。登記當日為第 1 日，第 ${dn} 日起算。依據：${dn===15?W20:LAW('N0050021','20','就業保險法第 20 條')}。`,early27?`2027 年起登記者改為第 8 日起算。2026 年登記、2027 年才起算者是否適用，查證時未找到官方說明，請向就業服務機構確認。`:'登記日每延後 1 日，起算日也延後 1 日。']:[],RN=WHY.length?`<div class="st0"><span>失業給付起算日</span><strong>${fmt(r.st)}</strong></div>`+WHY.map(x=>`<p>${x}</p>`).join(''):'',md=d=>`${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`,row=(k,v,n)=>`<dt>${k}</dt><dd>${v}${n?`<small>${n}</small>`:''}</dd>`;$('rn').innerHTML=RN;$('rn').hidden=!RN;place();
+  WHY=r.U&&r.k?[`${r.auto?`假設 ${fmt(r.rd)} 辦理求職登記（${r.wd===6||r.wd===0?`最後工作日的次日為週${r.wd?'六':'日'}，改以下一個週一計`:'最後工作日的次日'}）`:`依 ${fmt(r.rd)} 辦理求職登記估算`}。登記當日為第 1 日，第 ${dn} 日起算。依據：${dn===15?W20:LAW('N0050021','20','就業保險法第 20 條')}。`,early27?`2027 年起登記者改為第 8 日起算。2026 年登記、2027 年才起算者是否適用，查證時未找到官方說明，請向就業服務機構確認。`:'登記日每延後 1 日，起算日也延後 1 日。']:[],RN=WHY.length?`<div class="st0"><span>失業給付起算日</span><strong>${fmt(r.st)}</strong></div>`+WHY.map(x=>`<p>${x}</p>`).join(''):'',md=d=>`${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`,// 6 個月跨 2026、2027 年時列出各年度級距、平均和給付比例
+  x=r.mx,pct=`${60+r.dep*10}%${r.dep?`（含眷屬加給 ${r.dep*10}%）`:' '}＝ <strong>${money(r.um)}</strong>`,
+  how=!(x.n26>0&&x.n26<6)?'':x.by?`<span>2026 年 ${x.m1}：${money(x.low)} × ${x.n26} 個月</span><span>2027 年 ${x.m2}：${money(x.high)} × ${6-x.n26} 個月${x.w?'（推估）':''}</span><span>6 個月平均：（${money(x.low*x.n26).slice(0,-2)} ＋ ${money(x.high*(6-x.n26)).slice(0,-2)}）÷ 6 ＝ <strong>${money(r.ui)}</strong></span><span>每月金額：${money(r.ui)} × ${pct}</span>`:`<span>每月金額：所選級距 ${money(r.ui)} × ${pct}</span><small>${r.insN}</small>`,
+  row=(k,v,n)=>`<dt>${k}</dt><dd>${v}${n?`<small>${n}</small>`:''}</dd>`;$('rn').innerHTML=RN;$('rn').hidden=!RN;place();
  const seg=[[r.retire?'資遣費與舊制退休金':'資遣費',r.S,'law'],['預告期間工資',r.N,'no'],['特休未休工資',r.L,'lv']].filter(x=>x[1]>0);
  $('bars').innerHTML=`<div class="bar"><div><span>雇主依法應給付 <i class="src">雇主直接給付</i></span><b>${money(r.law)}</b></div><div class="t">${seg.map(x=>`<i style="width:${x[1]/r.law*100}%;background:var(--${x[2]})"></i>`).join('')}</div><dl class="fx">${seg.map(x=>row(`<i style="background:var(--${x[2]})"></i>${x[0]}`,`<strong>${money(x[1])}</strong>`,x[0]==='預告期間工資'?`${r.nx}${$('note').value?'':'。<span class="tm">未填通知日，以當日通知計算</span>'}`:'')).join('')}</dl></div>`
- +(r.U?`<div class="bar"><div><span>失業給付估算 <i class="src ap">須本人自行申請</i></span><b>${money(r.got)}</b></div>${r.guess?`<p class="tm">未選投保級距，暫以平均工資推估${r.g27?'近 6 個月平均':''}為 ${money(r.guess)}。請依原件選擇級距後重新試算。</p>`:''}<dl class="fx">${row('每月金額',`<strong>${money(r.um)}</strong>，按月發給`,r.insN)}${row('領取月數',`<strong>${r.k?`預計 ${r.k} 個月`:'不領取'}</strong>，上限 ${r.mon} 個月（依${$('age').value==='1'?'身心障礙證明':'年齡'}）`)}${r.k?row('起算日',`<strong class="tm">${fmt(r.st)}</strong>`,`${r.auto?'假設':'依'} ${md(r.rd)}辦理求職登記${early27?'；2027 年新制是否適用待確認':''}`):''}${row('辦理方式','求職登記 → 失業認定 → <span style="white-space:nowrap">每月再認定</span>')}</dl><details class="why"><summary>說明與法源</summary><ul><li>中央補助，由勞保局發給。須親自到就業服務機構辦理求職登記、完成失業認定，之後每月親自辦理再認定。實際期間依每月認定結果而定。<a href="#prep">準備文件</a></li><li>法定上限 ${r.mon} 個月（${CAP(r.mon)}）。依據：${LAW('N0050021','16','就業保險法第 16 條')}。</li>${WHY.map(x=>`<li>${x}</li>`).join('')}${r.bonus?'':'<li>領完前就業，可申請<a href="#early">獎助津貼</a>。</li>'}</ul></details></div>`:'')
+ +(r.U?`<div class="bar"><div><span>失業給付估算 <i class="src ap">須本人自行申請</i></span><b>${money(r.got)}</b></div>${r.guess?`<p class="tm">未選投保級距，暫以平均工資推估${r.g27?'近 6 個月平均':''}為 ${money(r.guess)}。請依原件選擇級距後重新試算。</p>`:''}<dl class="fx">${row('每月金額',`<strong>${money(r.um)}</strong>，按月發給`,how?'':r.insN)}${how?`<dt class="hw">金額算式</dt><dd class="hw">${how}</dd>`:''}${row('領取月數',`<strong>${r.k?`預計 ${r.k} 個月`:'不領取'}</strong>，上限 ${r.mon} 個月（依${$('age').value==='1'?'身心障礙證明':'年齡'}）`)}${r.k?row('起算日',`<strong class="tm">${fmt(r.st)}</strong>`,`${r.auto?'假設':'依'} ${md(r.rd)}辦理求職登記${early27?'；2027 年新制是否適用待確認':''}`):''}${row('辦理方式','求職登記 → 失業認定 → <span style="white-space:nowrap">每月再認定</span>')}</dl><details class="why"><summary>說明與法源</summary><ul><li>中央補助，由勞保局發給。須親自到就業服務機構辦理求職登記、完成失業認定，之後每月親自辦理再認定。實際期間依每月認定結果而定。<a href="#prep">準備文件</a></li><li>法定上限 ${r.mon} 個月（${CAP(r.mon)}）。依據：${LAW('N0050021','16','就業保險法第 16 條')}。</li>${WHY.map(x=>`<li>${x}</li>`).join('')}${r.bonus?'':'<li>領完前就業，可申請<a href="#early">獎助津貼</a>。</li>'}</ul></details></div>`:'')
  +(r.bonus?`<div class="bar"><div><span>提早就業獎助津貼估算 <i class="src ap">須本人自行申請</i></span><b>${money(r.bonus)}</b></div><dl class="fx">${row('請領時間','再就業並參加就業保險滿 3 個月後，一次請領')}${row('說明','中央補助，<a href="#early">各月份對照</a>')}</dl></div>`:'')
  +(r.U?`<div class="bar" id="sum"><div><span>合計估算</span><b>${money(r.all)}</b></div><p>雇主給付 ${money(r.law)}，政府給付估算 ${money(r.got+r.bonus)}。</p></div>`:'')+(r.sal?`<div class="bar" id="sal"><div><span>當月薪資結算，${r.sal.net<0?'應返還':'應給付'}</span><b>${money(Math.abs(r.sal.net))}</b></div><p>${r.sal.full?`溢領薪資 ${money(r.sal.back)}`:`當月應給薪資 ${money(r.sal.due)}`}，${r.sal.full?'抵減':'加計'}特休未休工資 ${money(r.L)}。單獨列出，不計入合計。</p></div>`:'')+tax(r);
  $('quick').innerHTML=`<span>雇主給付 ${money(r.law)}</span><span>${r.U?`合計估算 ${money(r.all)}`:'查看結果'}</span>`;
